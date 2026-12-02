@@ -1,0 +1,256 @@
+/* Sophos Codex — Cupertino Product Showcase & Studio Theme System
+ * Default: Silver Titanium (#F5F5F7 + Satin #FFFFFF + Space Black #111113 Spotlight + #0071E3 Blue)
+ * Switchable: Obsidian Pro (#0B0B0D Dark Studio + #2997FF Blue)
+ *             Warm Vellum (#F7F4EE Archival Light + #0A66C2 Cobalt)
+ */
+
+:root,
+[data-theme='titanium'] {
+  color-scheme: light;
+
+  /* Typography */
+  --font-serif: 'Newsreader', 'EB Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Live Reading Typography Controls */
+  --reading-font: var(--font-serif);
+  --heading-font: var(--font-sans);
+  --ui-font: var(--font-sans);
+  --reading-scale: 1;
+  --reading-weight: 400;
+  --reading-tracking: 0em;
+  --reading-leading: 1.6;
+  --reading-measure: 66ch;
+  --reading-align: left;
+
+  /* Anodized Titanium & Ceramic Surfaces */
+  --bg-ground: #F5F5F7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAEAEF;
+  --bg-tint: #FBFBFD;
+  --bg-hover: #E5E5EA;
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-drawer: rgba(255, 255, 255, 0.92);
+
+  --ink-primary: #1D1D1F;
+  --ink-secondary: #424245;
+  --ink-muted: #6E6E73;
+
+  --border-hairline: rgba(29, 29, 31, 0.09);
+  --border-strong: rgba(29, 29, 31, 0.18);
+
+  /* Obsidian Bento Spotlight Zone */
+  --spotlight-bg: #111113;
+  --spotlight-surface: #1C1C1E;
+  --spotlight-ink: #F5F5F7;
+  --spotlight-muted: #A1A1A6;
+  --spotlight-accent: #2997FF;
+  --spotlight-border: rgba(255, 255, 255, 0.12);
+
+  /* Slide-Over Domain Library Tokens */
+  --rail-bg: rgba(251, 251, 253, 0.94);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #EBEBF0;
+  --rail-border: rgba(29, 29, 31, 0.09);
+  --rail-ink: #1D1D1F;
+  --rail-ink-secondary: #424245;
+  --rail-ink-muted: #6E6E73;
+  --rail-active-bg: #0071E3;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.85);
+
+  /* Cupertino Semantic Accents */
+  --accent-primary: #0071E3;
+  --accent-primary-hover: #005BB5;
+  --accent-primary-soft: #EBF4FF;
+  --accent-primary-border: #B3D4FC;
+
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+
+  --accent-danger: #C92A2A;
+  --accent-danger-soft: #FDF0F0;
+  --accent-danger-border: #F2B8B8;
+
+  --accent-warn: #945600;
+  --accent-warn-soft: #FEF5E7;
+  --accent-warn-border: #F0CFA0;
+
+  /* Solid Filled Control Tokens (WCAG >= 4.7:1 with #FFFFFF) */
+  --accent-fill-primary: #0071E3;
+  --accent-fill-primary-hover: #005BB5;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #C92A2A;
+  --on-accent-ink: #FFFFFF;
+
+  /* Apple Ambient Elevation (Shadow-only on light surfaces; zero ghost double-border) */
+  --card-border: 1px solid transparent;
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.045);
+  --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.085);
+  --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-drawer: 0 24px 64px rgba(0, 0, 0, 0.16);
+
+  /* Browser Surfaces */
+  --selection-bg: #0071E3;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #0071E3;
+  --scrollbar-track: #EBEBF0;
+  --scrollbar-thumb: #C7C7CC;
+  --scrollbar-thumb-hover: #AEAEB2;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #C7C7CC;
+}
+
+[data-theme='obsidian'] {
+  color-scheme: dark;
+
+  --bg-ground: #0B0B0D;
+  --bg-surface: #161618;
+  --bg-subtle: #222226;
+  --bg-tint: #1C1C1F;
+  --bg-hover: #2C2C32;
+  --glass-bg: rgba(22, 22, 24, 0.78);
+  --glass-drawer: rgba(22, 22, 24, 0.94);
+
+  --ink-primary: #F5F5F7;
+  --ink-secondary: #D1D1D6;
+  --ink-muted: #98989D;
+
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+
+  --spotlight-bg: #1E212B;
+  --spotlight-surface: #252936;
+  --spotlight-ink: #FFFFFF;
+  --spotlight-muted: #B0B7C6;
+  --spotlight-accent: #5AC8FA;
+  --spotlight-border: rgba(90, 200, 250, 0.28);
+
+  --rail-bg: rgba(22, 22, 24, 0.96);
+  --rail-surface: #222226;
+  --rail-hover: #2C2C32;
+  --rail-border: rgba(255, 255, 255, 0.10);
+  --rail-ink: #F5F5F7;
+  --rail-ink-secondary: #D1D1D6;
+  --rail-ink-muted: #98989D;
+  --rail-active-bg: #0071E3;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.90);
+
+  --accent-primary: #2997FF;
+  --accent-primary-hover: #52ADFF;
+  --accent-primary-soft: rgba(41, 151, 255, 0.14);
+  --accent-primary-border: rgba(41, 151, 255, 0.34);
+
+  --accent-valid: #34D399;
+  --accent-valid-soft: rgba(52, 211, 153, 0.13);
+  --accent-valid-border: rgba(52, 211, 153, 0.34);
+
+  --accent-danger: #FF6B6B;
+  --accent-danger-soft: rgba(255, 107, 107, 0.14);
+  --accent-danger-border: rgba(255, 107, 107, 0.36);
+
+  --accent-warn: #FBBF24;
+  --accent-warn-soft: rgba(251, 191, 36, 0.13);
+  --accent-warn-border: rgba(251, 191, 36, 0.32);
+
+  /* Solid Filled Control Tokens for Dark Mode (WCAG >= 4.7:1 with #FFFFFF) */
+  --accent-fill-primary: #0071E3;
+  --accent-fill-primary-hover: #005BB5;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #C92A2A;
+  --on-accent-ink: #FFFFFF;
+
+  /* Anodized Dark Elevation (Crisp 1px edge instead of mud shadow) */
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --shadow-drawer: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+  --selection-bg: #2997FF;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #2997FF;
+  --scrollbar-track: #161618;
+  --scrollbar-thumb: #3A3A3C;
+  --scrollbar-thumb-hover: #48484A;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #3A3A3C;
+}
+
+[data-theme='vellum'] {
+  color-scheme: light;
+
+  --bg-ground: #F6F3EC;
+  --bg-surface: #FFFDF8;
+  --bg-subtle: #EAE4D7;
+  --bg-tint: #FBF9F4;
+  --bg-hover: #E2DACB;
+  --glass-bg: rgba(255, 253, 248, 0.80);
+  --glass-drawer: rgba(255, 253, 248, 0.94);
+
+  --ink-primary: #1C1917;
+  --ink-secondary: #44403C;
+  --ink-muted: #69625B;
+
+  --border-hairline: rgba(28, 25, 23, 0.10);
+  --border-strong: rgba(28, 25, 23, 0.20);
+
+  --spotlight-bg: #1C1917;
+  --spotlight-surface: #292524;
+  --spotlight-ink: #FBF9F4;
+  --spotlight-muted: #B8B0A6;
+  --spotlight-accent: #60A5FA;
+  --spotlight-border: rgba(255, 255, 255, 0.14);
+
+  --rail-bg: rgba(255, 253, 248, 0.95);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #EAE4D7;
+  --rail-border: rgba(28, 25, 23, 0.10);
+  --rail-ink: #1C1917;
+  --rail-ink-secondary: #44403C;
+  --rail-ink-muted: #69625B;
+  --rail-active-bg: #0A66C2;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.85);
+
+  --accent-primary: #0A66C2;
+  --accent-primary-hover: #004E9E;
+  --accent-primary-soft: #E9F2FC;
+  --accent-primary-border: #B3D1F2;
+
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #E8F5ED;
+  --accent-valid-border: #A8DBC0;
+
+  --accent-danger: #C22D2D;
+  --accent-danger-soft: #FCEEED;
+  --accent-danger-border: #EEB6B6;
+
+  --accent-warn: #925400;
+  --accent-warn-soft: #FDF3E4;
+  --accent-warn-border: #ECCB9A;
+
+  --accent-fill-primary: #0A66C2;
+  --accent-fill-primary-hover: #004E9E;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #C22D2D;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid transparent;
+  --shadow-card: 0 2px 14px rgba(28, 25, 23, 0.055);
+  --shadow-hover: 0 8px 26px rgba(28, 25, 23, 0.095);
+  --shadow-pill: 0 1px 4px rgba(28, 25, 23, 0.08);
+  --shadow-drawer: 0 24px 64px rgba(28, 25, 23, 0.18);
+
+  --selection-bg: #0A66C2;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #0A66C2;
+  --scrollbar-track: #EAE4D7;
+  --scrollbar-thumb: #C8BFB0;
+  --scrollbar-thumb-hover: #ACA291;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #C8BFB0;
+}
