@@ -16,6 +16,6 @@ A metadata-only primary bibliography and study navigation studio connecting all 
 
 - **Sophos Codex** (Western & Global Philosophy, 23 Suites · 5,750 Qs): [https://anshuk-dev.github.io/sophos-codex/](https://anshuk-dev.github.io/sophos-codex/)
 - **Bodhi Codex** (Buddhist Philosophy & Abhidhamma, 23 Suites · 5,750 Qs): [https://anshuk-dev.github.io/bodhi-codex/](https://anshuk-dev.github.io/bodhi-codex/)
-- **Noesis Codex** (Philosophy of Mind, CogSci, Neurophilosophy & AI, 15 Suites · 4,500 Qs): [https://anshuk-dev.github.io/noesis-codex/](https://anshuk-dev.github.io/noesis-codex/)
+- **Noesis Codex** (Mind, CogSci, Neurophilosophy, AI, Science & XAI, 18 Suites · 5,400 Qs): [https://anshuk-dev.github.io/noesis-codex/](https://anshuk-dev.github.io/noesis-codex/)
 - **Neuro Study Library** (Private Bilingual EN/HI Reader): [https://neuro-study-private.savoryrain2.chatgpt.site/](https://neuro-study-private.savoryrain2.chatgpt.site/)
 - **Primary Books Reader** (Private 382-Monograph Repo): [https://github.com/anshuk-dev/books-reader](https://github.com/anshuk-dev/books-reader)
