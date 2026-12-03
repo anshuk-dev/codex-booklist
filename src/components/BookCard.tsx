@@ -122,12 +122,12 @@ export function BookCard({ book, isSaved, onToggleSave, theme, typography }: Boo
 
         {book.sources.includes('books-reader') ? (
           <a
-            href="https://github.com/anshuk-dev/books-reader"
+            href="https://anshuk-dev.github.io/codex-booklist/reader.html"
             target="_blank"
             rel="noreferrer"
             className="booklist-action-btn"
           >
-            <BookOpen size={12} /> Books Reader (Private Repo) <ExternalLink size={11} />
+            <BookOpen size={12} /> Open Books Reader (Passcode) <ExternalLink size={11} />
           </a>
         ) : null}
 

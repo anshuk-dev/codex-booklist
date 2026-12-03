@@ -16,7 +16,7 @@ export interface CompanionLibraryEntry {
   id: string;
   name: string;
   shortName: string;
-  access: 'Private Reader' | 'Private Repo' | 'Public App';
+  access: 'Private Reader' | 'Passcode Portal' | 'Public App';
   coverage: string;
   tagline: string;
   url: string;
@@ -77,10 +77,10 @@ export const COMPANION_LIBRARIES: CompanionLibraryEntry[] = [
     id: 'books-reader',
     name: 'Primary Books Reader',
     shortName: 'Books Reader',
-    access: 'Private Repo',
+    access: 'Passcode Portal',
     coverage: '382 Monographs',
-    tagline: 'Private Aetheria PDF reader & workspace across Neuroscience, Mind, CogSci, AI & Classics',
-    url: 'https://github.com/anshuk-dev/books-reader',
+    tagline: 'Online Aetheria PDF Reader via auto-synced Cloudflare Tunnel (Passcode protected)',
+    url: 'https://anshuk-dev.github.io/codex-booklist/reader.html',
     repoUrl: 'https://github.com/anshuk-dev/books-reader',
   },
   {
