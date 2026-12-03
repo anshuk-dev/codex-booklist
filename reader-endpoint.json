@@ -1,6 +1,9 @@
 {
-  "url": "http://localhost:8088",
+  "url": "https://races-rap-married-queens.trycloudflare.com",
+  "healthUrl": "https://races-rap-married-queens.trycloudflare.com/api/health",
   "portalUrl": "https://anshuk-dev.github.io/codex-booklist/reader.html",
-  "status": "initializing",
-  "passcodeRequired": true
+  "status": "online",
+  "passcodeRequired": true,
+  "updatedAtUtc": "2026-12-03T14:11:23.015347+00:00",
+  "updatedAtIst": "2026-12-03 19:41:23 IST"
 }
