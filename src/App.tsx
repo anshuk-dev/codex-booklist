@@ -80,6 +80,10 @@ export function App() {
         : HEADING_FONT_VALUES[typography.headingFont];
     root.style.setProperty('--reading-font', bodyFont);
     root.style.setProperty('--heading-font', headingFont);
+    root.style.setProperty(
+      '--ui-font',
+      typography.scope === 'global' ? bodyFont : 'var(--mood-ui-font, var(--font-sans))',
+    );
     root.style.setProperty('--reading-size-scale', READING_SIZE_VALUES[typography.size]);
     root.style.setProperty('--reading-leading', READING_LEADING_VALUES[typography.leading]);
     root.style.setProperty('--reading-measure', READING_MEASURE_VALUES[typography.measure]);

@@ -1,6 +1,9 @@
 {
-  "url": "http://localhost:8088",
+  "url": "https://requesting-mechanical-antibodies-pharmacy.trycloudflare.com",
+  "healthUrl": "https://requesting-mechanical-antibodies-pharmacy.trycloudflare.com/api/health",
   "portalUrl": "https://anshuk-dev.github.io/codex-booklist/reader.html",
-  "status": "initializing",
-  "passcodeRequired": true
+  "status": "online",
+  "passcodeRequired": true,
+  "updatedAtUtc": "2026-12-03T14:25:14.172210+00:00",
+  "updatedAtIst": "2026-12-03 19:55:14 IST"
 }

@@ -1,8 +1,12 @@
-/* Sophos Codex — Cupertino Product Showcase & Studio Theme System
- * Default: Silver Titanium (#F5F5F7 + Satin #FFFFFF + Space Black #111113 Spotlight + #0071E3 Blue)
- * Switchable: Obsidian Pro (#0B0B0D Dark Studio + #2997FF Blue)
- *             Warm Vellum (#F7F4EE Archival Light + #0A66C2 Cobalt)
+/* Connected Codex Ecosystem — 10 Curated Website Design Moods
+ * Synthesized from Hallmark materials, Unslop ramps & restraint, Astryx tokens, and Hairline precision.
+ * All 4 Codex repos share this exact stylesheet for synchronized appearance across cross-links.
  */
+
+html,
+body {
+  overflow-x: clip;
+}
 
 :root,
 [data-theme='titanium'] {
@@ -12,17 +16,29 @@
   --font-serif: 'Newsreader', 'EB Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --mood-ui-font: var(--font-sans);
 
   /* Live Reading Typography Controls */
   --reading-font: var(--font-serif);
   --heading-font: var(--font-sans);
-  --ui-font: var(--font-sans);
+  --ui-font: var(--mood-ui-font);
   --reading-scale: 1;
   --reading-weight: 400;
   --reading-tracking: 0em;
   --reading-leading: 1.6;
   --reading-measure: 66ch;
   --reading-align: left;
+
+  /* Architectural Geometry & Atmospheric Tokens */
+  --radius-panel: 18px;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(180%) blur(22px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
 
   /* Anodized Titanium & Ceramic Surfaces */
   --bg-ground: #F5F5F7;
@@ -78,14 +94,14 @@
   --accent-warn-soft: #FEF5E7;
   --accent-warn-border: #F0CFA0;
 
-  /* Solid Filled Control Tokens (WCAG >= 4.7:1 with #FFFFFF) */
+  /* Solid Filled Control Tokens (WCAG >= 4.7:1) */
   --accent-fill-primary: #0071E3;
   --accent-fill-primary-hover: #005BB5;
   --accent-fill-valid: #1B7A43;
   --accent-fill-danger: #C92A2A;
   --on-accent-ink: #FFFFFF;
 
-  /* Apple Ambient Elevation (Shadow-only on light surfaces; zero ghost double-border) */
+  /* Single Elevation: Shadow-only on light surfaces */
   --card-border: 1px solid transparent;
   --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.045);
   --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.085);
@@ -105,21 +121,32 @@
 
 [data-theme='obsidian'] {
   color-scheme: dark;
+  --mood-ui-font: 'Inter', var(--font-sans);
+
+  --radius-panel: 14px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(160%) blur(18px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
 
   --bg-ground: #0B0B0D;
   --bg-surface: #161618;
   --bg-subtle: #222226;
   --bg-tint: #1C1C1F;
   --bg-hover: #2C2C32;
-  --glass-bg: rgba(22, 22, 24, 0.78);
-  --glass-drawer: rgba(22, 22, 24, 0.94);
+  --glass-bg: rgba(22, 22, 24, 0.80);
+  --glass-drawer: rgba(22, 22, 24, 0.96);
 
   --ink-primary: #F5F5F7;
   --ink-secondary: #D1D1D6;
   --ink-muted: #98989D;
 
   --border-hairline: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.20);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
   --spotlight-bg: #1E212B;
   --spotlight-surface: #252936;
@@ -139,8 +166,8 @@
   --rail-active-ink: #FFFFFF;
   --rail-active-muted: rgba(255, 255, 255, 0.90);
 
-  --accent-primary: #2997FF;
-  --accent-primary-hover: #52ADFF;
+  --accent-primary: #3DA3FF;
+  --accent-primary-hover: #67B8FF;
   --accent-primary-soft: rgba(41, 151, 255, 0.14);
   --accent-primary-border: rgba(41, 151, 255, 0.34);
 
@@ -156,18 +183,16 @@
   --accent-warn-soft: rgba(251, 191, 36, 0.13);
   --accent-warn-border: rgba(251, 191, 36, 0.32);
 
-  /* Solid Filled Control Tokens for Dark Mode (WCAG >= 4.7:1 with #FFFFFF) */
-  --accent-fill-primary: #0071E3;
-  --accent-fill-primary-hover: #005BB5;
+  --accent-fill-primary: #006CE0;
+  --accent-fill-primary-hover: #0058B8;
   --accent-fill-valid: #1B7A43;
   --accent-fill-danger: #C92A2A;
   --on-accent-ink: #FFFFFF;
 
-  /* Anodized Dark Elevation (Crisp 1px edge instead of mud shadow) */
   --card-border: 1px solid var(--border-hairline);
   --shadow-card: none;
   --shadow-hover: none;
-  --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.45);
   --shadow-drawer: 0 24px 64px rgba(0, 0, 0, 0.65);
 
   --selection-bg: #2997FF;
@@ -182,21 +207,32 @@
 
 [data-theme='vellum'] {
   color-scheme: light;
+  --mood-ui-font: var(--font-sans);
+
+  --radius-panel: 8px;
+  --radius-card: 6px;
+  --radius-control: 6px;
+  --radius-pill: 6px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid var(--border-strong);
+  --topbar-backdrop: blur(10px);
+  --surface-top-rule: none;
+  --header-rule-weight: 2px solid var(--border-strong);
 
   --bg-ground: #F6F3EC;
   --bg-surface: #FFFDF8;
   --bg-subtle: #EAE4D7;
   --bg-tint: #FBF9F4;
   --bg-hover: #E2DACB;
-  --glass-bg: rgba(255, 253, 248, 0.80);
-  --glass-drawer: rgba(255, 253, 248, 0.94);
+  --glass-bg: rgba(255, 253, 248, 0.88);
+  --glass-drawer: rgba(255, 253, 248, 0.96);
 
   --ink-primary: #1C1917;
   --ink-secondary: #44403C;
   --ink-muted: #69625B;
 
-  --border-hairline: rgba(28, 25, 23, 0.10);
-  --border-strong: rgba(28, 25, 23, 0.20);
+  --border-hairline: rgba(28, 25, 23, 0.13);
+  --border-strong: rgba(28, 25, 23, 0.25);
 
   --spotlight-bg: #1C1917;
   --spotlight-surface: #292524;
@@ -205,10 +241,10 @@
   --spotlight-accent: #60A5FA;
   --spotlight-border: rgba(255, 255, 255, 0.14);
 
-  --rail-bg: rgba(255, 253, 248, 0.95);
+  --rail-bg: rgba(255, 253, 248, 0.97);
   --rail-surface: #FFFFFF;
   --rail-hover: #EAE4D7;
-  --rail-border: rgba(28, 25, 23, 0.10);
+  --rail-border: rgba(28, 25, 23, 0.13);
   --rail-ink: #1C1917;
   --rail-ink-secondary: #44403C;
   --rail-ink-muted: #69625B;
@@ -239,11 +275,11 @@
   --accent-fill-danger: #C22D2D;
   --on-accent-ink: #FFFFFF;
 
-  --card-border: 1px solid transparent;
-  --shadow-card: 0 2px 14px rgba(28, 25, 23, 0.055);
-  --shadow-hover: 0 8px 26px rgba(28, 25, 23, 0.095);
-  --shadow-pill: 0 1px 4px rgba(28, 25, 23, 0.08);
-  --shadow-drawer: 0 24px 64px rgba(28, 25, 23, 0.18);
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: none;
+  --shadow-drawer: 0 20px 56px rgba(28, 25, 23, 0.18);
 
   --selection-bg: #0A66C2;
   --selection-ink: #FFFFFF;
@@ -253,4 +289,862 @@
   --scrollbar-thumb-hover: #ACA291;
   --rail-scrollbar-track: transparent;
   --rail-scrollbar-thumb: #C8BFB0;
+}
+
+/* 4. Broadsheet Editorial (Hallmark Editorial + Newsprint: Swiss Print Geometry, 0px Corners, Column Rules) */
+[data-theme='editorial'] {
+  color-scheme: light;
+  --mood-ui-font: 'Bricolage Grotesque', var(--font-sans);
+
+  --radius-panel: 0px;
+  --radius-card: 0px;
+  --radius-control: 2px;
+  --radius-pill: 2px;
+  --page-bg-pattern: none;
+  --topbar-border: 2px solid var(--ink-primary);
+  --topbar-backdrop: none;
+  --surface-top-rule: 2px solid var(--ink-primary);
+  --header-rule-weight: 2px solid var(--ink-primary);
+
+  --bg-ground: #F5F2EA;
+  --bg-surface: #FDFCF8;
+  --bg-subtle: #EAE5D9;
+  --bg-tint: #F9F7F1;
+  --bg-hover: #E0DACB;
+  --glass-bg: #FDFCF8;
+  --glass-drawer: #FDFCF8;
+
+  --ink-primary: #151513;
+  --ink-secondary: #33322E;
+  --ink-muted: #5C5952;
+
+  --border-hairline: rgba(21, 21, 19, 0.18);
+  --border-strong: rgba(21, 21, 19, 0.36);
+
+  --spotlight-bg: #151513;
+  --spotlight-surface: #23221E;
+  --spotlight-ink: #FDFCF8;
+  --spotlight-muted: #B8B3A7;
+  --spotlight-accent: #52C68A;
+  --spotlight-border: rgba(255, 255, 255, 0.20);
+
+  --rail-bg: #FDFCF8;
+  --rail-surface: #F5F2EA;
+  --rail-hover: #EAE5D9;
+  --rail-border: rgba(21, 21, 19, 0.18);
+  --rail-ink: #151513;
+  --rail-ink-secondary: #33322E;
+  --rail-ink-muted: #5C5952;
+  --rail-active-bg: #151513;
+  --rail-active-ink: #FDFCF8;
+  --rail-active-muted: rgba(253, 252, 248, 0.85);
+
+  --accent-primary: #1B6B46;
+  --accent-primary-hover: #145335;
+  --accent-primary-soft: #E5F3EC;
+  --accent-primary-border: #97CEB3;
+
+  --accent-valid: #1B6B46;
+  --accent-valid-soft: #E5F3EC;
+  --accent-valid-border: #97CEB3;
+
+  --accent-danger: #B3261E;
+  --accent-danger-soft: #FBECEB;
+  --accent-danger-border: #E5A9A5;
+
+  --accent-warn: #8B4F00;
+  --accent-warn-soft: #FCF2E2;
+  --accent-warn-border: #E6C38E;
+
+  --accent-fill-primary: #145334;
+  --accent-fill-primary-hover: #0E3E26;
+  --accent-fill-valid: #145334;
+  --accent-fill-danger: #B3261E;
+  --on-accent-ink: #FDFCF8;
+
+  --card-border: 1px solid var(--border-strong);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: none;
+  --shadow-drawer: 0 18px 48px rgba(21, 21, 19, 0.20);
+
+  --selection-bg: #1B6B46;
+  --selection-ink: #FDFCF8;
+  --focus-ring: #1B6B46;
+  --scrollbar-track: #EAE5D9;
+  --scrollbar-thumb: #9E998D;
+  --scrollbar-thumb-hover: #757166;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #9E998D;
+}
+
+/* 5. Limewash Atelier (Hallmark Atelier: Architectural Plaster Wash, Terracotta Clay & Mineral Rules) */
+[data-theme='atelier'] {
+  color-scheme: light;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+
+  --radius-panel: 4px;
+  --radius-card: 3px;
+  --radius-control: 3px;
+  --radius-pill: 4px;
+  --page-bg-pattern: radial-gradient(900px 420px at 14% 0%, rgba(181, 71, 38, 0.055), transparent 68%);
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: blur(12px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-strong);
+
+  --bg-ground: #F3ECE2;
+  --bg-surface: #FAF6F0;
+  --bg-subtle: #EAE0D2;
+  --bg-tint: #F6F1E9;
+  --bg-hover: #DFD3C3;
+  --glass-bg: rgba(250, 246, 240, 0.86);
+  --glass-drawer: rgba(250, 246, 240, 0.96);
+
+  --ink-primary: #261E18;
+  --ink-secondary: #4D4036;
+  --ink-muted: #706155;
+
+  --border-hairline: rgba(38, 30, 24, 0.14);
+  --border-strong: rgba(38, 30, 24, 0.28);
+
+  --spotlight-bg: #241C16;
+  --spotlight-surface: #31261E;
+  --spotlight-ink: #FAF6F0;
+  --spotlight-muted: #CDBFAF;
+  --spotlight-accent: #F08A64;
+  --spotlight-border: rgba(250, 246, 240, 0.16);
+
+  --rail-bg: rgba(250, 246, 240, 0.97);
+  --rail-surface: #FAF6F0;
+  --rail-hover: #EAE0D2;
+  --rail-border: rgba(38, 30, 24, 0.14);
+  --rail-ink: #261E18;
+  --rail-ink-secondary: #4D4036;
+  --rail-ink-muted: #706155;
+  --rail-active-bg: #9C3A1C;
+  --rail-active-ink: #FAF6F0;
+  --rail-active-muted: rgba(250, 246, 240, 0.85);
+
+  --accent-primary: #A63F1E;
+  --accent-primary-hover: #832F15;
+  --accent-primary-soft: #F9EAE4;
+  --accent-primary-border: #E5B4A3;
+
+  --accent-valid: #216E45;
+  --accent-valid-soft: #E9F4EE;
+  --accent-valid-border: #A9D4BC;
+
+  --accent-danger: #BA2929;
+  --accent-danger-soft: #FCEDED;
+  --accent-danger-border: #EAB3B3;
+
+  --accent-warn: #8E5100;
+  --accent-warn-soft: #FDF2E3;
+  --accent-warn-border: #E9C695;
+
+  --accent-fill-primary: #9C3A1C;
+  --accent-fill-primary-hover: #7D2D15;
+  --accent-fill-valid: #216E45;
+  --accent-fill-danger: #BA2929;
+  --on-accent-ink: #FAF6F0;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: none;
+  --shadow-drawer: 0 22px 56px rgba(38, 30, 24, 0.16);
+
+  --selection-bg: #A63F1E;
+  --selection-ink: #FAF6F0;
+  --focus-ring: #A63F1E;
+  --scrollbar-track: #EAE0D2;
+  --scrollbar-thumb: #C3B5A3;
+  --scrollbar-thumb-hover: #A59480;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #C3B5A3;
+}
+
+/* 6. Matcha Botanical (Astryx Matcha + Hallmark Garden: Organic Sage Paper & Bamboo Shadows) */
+[data-theme='matcha'] {
+  color-scheme: light;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+
+  --radius-panel: 20px;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --page-bg-pattern: radial-gradient(880px 380px at 86% 0%, rgba(40, 110, 78, 0.06), transparent 66%);
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(160%) blur(18px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
+
+  --bg-ground: #EEF3EA;
+  --bg-surface: #F9FCF6;
+  --bg-subtle: #E1EAD9;
+  --bg-tint: #F4F8F0;
+  --bg-hover: #D4E0CB;
+  --glass-bg: rgba(249, 252, 246, 0.84);
+  --glass-drawer: rgba(249, 252, 246, 0.95);
+
+  --ink-primary: #17261C;
+  --ink-secondary: #32493A;
+  --ink-muted: #526B5A;
+
+  --border-hairline: rgba(23, 38, 28, 0.10);
+  --border-strong: rgba(23, 38, 28, 0.21);
+
+  --spotlight-bg: #15251B;
+  --spotlight-surface: #1F3426;
+  --spotlight-ink: #F4F9F1;
+  --spotlight-muted: #A9C2B1;
+  --spotlight-accent: #6EE7B7;
+  --spotlight-border: rgba(110, 231, 183, 0.22);
+
+  --rail-bg: rgba(249, 252, 246, 0.96);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #E1EAD9;
+  --rail-border: rgba(23, 38, 28, 0.10);
+  --rail-ink: #17261C;
+  --rail-ink-secondary: #32493A;
+  --rail-ink-muted: #526B5A;
+  --rail-active-bg: #1E5A3E;
+  --rail-active-ink: #F9FCF6;
+  --rail-active-muted: rgba(249, 252, 246, 0.86);
+
+  --accent-primary: #216344;
+  --accent-primary-hover: #174B32;
+  --accent-primary-soft: #E3F3EA;
+  --accent-primary-border: #9ED1B7;
+
+  --accent-valid: #1D6E42;
+  --accent-valid-soft: #E3F3EA;
+  --accent-valid-border: #9ED1B7;
+
+  --accent-danger: #BC2A2A;
+  --accent-danger-soft: #FCEEED;
+  --accent-danger-border: #ECB4B4;
+
+  --accent-warn: #8B5200;
+  --accent-warn-soft: #FDF3E2;
+  --accent-warn-border: #EAC994;
+
+  --accent-fill-primary: #1E5A3E;
+  --accent-fill-primary-hover: #16442F;
+  --accent-fill-valid: #1D6E42;
+  --accent-fill-danger: #BC2A2A;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid transparent;
+  --shadow-card: 0 3px 16px rgba(23, 38, 28, 0.055);
+  --shadow-hover: 0 10px 30px rgba(23, 38, 28, 0.095);
+  --shadow-pill: 0 1px 4px rgba(23, 38, 28, 0.08);
+  --shadow-drawer: 0 24px 64px rgba(23, 38, 28, 0.16);
+
+  --selection-bg: #216344;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #216344;
+  --scrollbar-track: #E1EAD9;
+  --scrollbar-thumb: #B2C3A8;
+  --scrollbar-thumb-hover: #94AA88;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #B2C3A8;
+}
+
+/* 7. Espresso Study (Astryx Chocolate + Unslop Warm Dark Ramp: Deep Cacao Wood & Aged Amber) */
+[data-theme='chocolate'] {
+  color-scheme: dark;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+
+  --radius-panel: 12px;
+  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --page-bg-pattern: radial-gradient(960px 440px at 50% 0%, rgba(224, 145, 69, 0.065), transparent 70%);
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: blur(18px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
+
+  --bg-ground: #14100E;
+  --bg-surface: #1F1814;
+  --bg-subtle: #2B211C;
+  --bg-tint: #251C18;
+  --bg-hover: #382B24;
+  --glass-bg: rgba(31, 24, 20, 0.84);
+  --glass-drawer: rgba(31, 24, 20, 0.97);
+
+  --ink-primary: #F2EAE0;
+  --ink-secondary: #D4C7B8;
+  --ink-muted: #A69583;
+
+  --border-hairline: rgba(242, 234, 224, 0.11);
+  --border-strong: rgba(242, 234, 224, 0.24);
+
+  --spotlight-bg: #291F19;
+  --spotlight-surface: #362921;
+  --spotlight-ink: #FAF4EC;
+  --spotlight-muted: #D2C3B2;
+  --spotlight-accent: #F4B16A;
+  --spotlight-border: rgba(244, 177, 106, 0.30);
+
+  --rail-bg: rgba(26, 20, 17, 0.97);
+  --rail-surface: #251C18;
+  --rail-hover: #382B24;
+  --rail-border: rgba(242, 234, 224, 0.12);
+  --rail-ink: #F2EAE0;
+  --rail-ink-secondary: #D4C7B8;
+  --rail-ink-muted: #A69583;
+  --rail-active-bg: #A84A0C;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #EAA054;
+  --accent-primary-hover: #F5B878;
+  --accent-primary-soft: rgba(234, 160, 84, 0.14);
+  --accent-primary-border: rgba(234, 160, 84, 0.34);
+
+  --accent-valid: #57D19A;
+  --accent-valid-soft: rgba(87, 209, 154, 0.13);
+  --accent-valid-border: rgba(87, 209, 154, 0.34);
+
+  --accent-danger: #F87971;
+  --accent-danger-soft: rgba(248, 121, 113, 0.14);
+  --accent-danger-border: rgba(248, 121, 113, 0.36);
+
+  --accent-warn: #FBBF24;
+  --accent-warn-soft: rgba(251, 191, 36, 0.14);
+  --accent-warn-border: rgba(251, 191, 36, 0.34);
+
+  --accent-fill-primary: #A84A0C;
+  --accent-fill-primary-hover: #8C3D09;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #B92B27;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.45);
+  --shadow-drawer: 0 24px 64px rgba(0, 0, 0, 0.72);
+
+  --selection-bg: #A84A0C;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #EAA054;
+  --scrollbar-track: #1F1814;
+  --scrollbar-thumb: #4B3C33;
+  --scrollbar-thumb-hover: #5E4B40;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #4B3C33;
+}
+
+/* 8. Hairline Blueprint (Hairline Precision + Hallmark Blueprint: 28px Technical Grid, 0px Corners, Prussian Ink) */
+[data-theme='blueprint'] {
+  color-scheme: light;
+  --mood-ui-font: 'IBM Plex Mono', 'JetBrains Mono', var(--font-sans);
+
+  --radius-panel: 0px;
+  --radius-card: 0px;
+  --radius-control: 2px;
+  --radius-pill: 2px;
+  --page-bg-pattern:
+    linear-gradient(to right, rgba(21, 94, 239, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 94, 239, 0.055) 1px, transparent 1px);
+  --topbar-border: 1px solid var(--border-strong);
+  --topbar-backdrop: blur(12px);
+  --surface-top-rule: 2px solid var(--accent-primary);
+  --header-rule-weight: 1px solid var(--border-strong);
+
+  --bg-ground: #EDF3FC;
+  --bg-surface: #F9FCFF;
+  --bg-subtle: #DFEAFA;
+  --bg-tint: #F4F8FE;
+  --bg-hover: #D0E0F7;
+  --glass-bg: rgba(249, 252, 255, 0.88);
+  --glass-drawer: rgba(249, 252, 255, 0.97);
+
+  --ink-primary: #0F2342;
+  --ink-secondary: #27426B;
+  --ink-muted: #4C668F;
+
+  --border-hairline: rgba(15, 35, 66, 0.16);
+  --border-strong: rgba(21, 94, 239, 0.34);
+
+  --spotlight-bg: #0D2149;
+  --spotlight-surface: #142D61;
+  --spotlight-ink: #F5F9FF;
+  --spotlight-muted: #AEC7EB;
+  --spotlight-accent: #60A5FA;
+  --spotlight-border: rgba(96, 165, 250, 0.35);
+
+  --rail-bg: rgba(249, 252, 255, 0.97);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #DFEAFA;
+  --rail-border: rgba(15, 35, 66, 0.16);
+  --rail-ink: #0F2342;
+  --rail-ink-secondary: #27426B;
+  --rail-ink-muted: #4C668F;
+  --rail-active-bg: #1352D8;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.86);
+
+  --accent-primary: #1352D8;
+  --accent-primary-hover: #0D3FA8;
+  --accent-primary-soft: #E5EEFD;
+  --accent-primary-border: #9BBEF9;
+
+  --accent-valid: #126E47;
+  --accent-valid-soft: #E4F5EC;
+  --accent-valid-border: #97D4B6;
+
+  --accent-danger: #BE2525;
+  --accent-danger-soft: #FDECED;
+  --accent-danger-border: #ECAFAF;
+
+  --accent-warn: #8B4E00;
+  --accent-warn-soft: #FDF2DF;
+  --accent-warn-border: #E8C58E;
+
+  --accent-fill-primary: #1352D8;
+  --accent-fill-primary-hover: #0D3FA8;
+  --accent-fill-valid: #126E47;
+  --accent-fill-danger: #BE2525;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: none;
+  --shadow-drawer: 0 20px 54px rgba(15, 35, 66, 0.18);
+
+  --selection-bg: #1352D8;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #1352D8;
+  --scrollbar-track: #DFEAFA;
+  --scrollbar-thumb: #9DB5DA;
+  --scrollbar-thumb-hover: #7B99C7;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #9DB5DA;
+}
+
+/* 9. Lumen Nocturne (Hallmark Lumen: Velvet Plum Night, Twilight Zenith Halo & Molten Brass) */
+[data-theme='lumen'] {
+  color-scheme: dark;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+
+  --radius-panel: 14px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --page-bg-pattern: radial-gradient(880px 380px at 50% 0%, rgba(232, 177, 73, 0.085), transparent 72%);
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(160%) blur(18px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
+
+  --bg-ground: #110E1A;
+  --bg-surface: #1A1628;
+  --bg-subtle: #252037;
+  --bg-tint: #201B30;
+  --bg-hover: #302A47;
+  --glass-bg: rgba(26, 22, 40, 0.84);
+  --glass-drawer: rgba(26, 22, 40, 0.96);
+
+  --ink-primary: #F3EEFA;
+  --ink-secondary: #D4CBE3;
+  --ink-muted: #A498B8;
+
+  --border-hairline: rgba(232, 177, 73, 0.16);
+  --border-strong: rgba(232, 177, 73, 0.34);
+
+  --spotlight-bg: #231D36;
+  --spotlight-surface: #2C2544;
+  --spotlight-ink: #FAF7FF;
+  --spotlight-muted: #CEC4E0;
+  --spotlight-accent: #F4C362;
+  --spotlight-border: rgba(244, 195, 98, 0.34);
+
+  --rail-bg: rgba(22, 18, 34, 0.97);
+  --rail-surface: #252037;
+  --rail-hover: #302A47;
+  --rail-border: rgba(232, 177, 73, 0.16);
+  --rail-ink: #F3EEFA;
+  --rail-ink-secondary: #D4CBE3;
+  --rail-ink-muted: #A498B8;
+  --rail-active-bg: #E5AE44;
+  --rail-active-ink: #140F1C;
+  --rail-active-muted: rgba(20, 15, 28, 0.78);
+
+  --accent-primary: #EEBA56;
+  --accent-primary-hover: #F7CB74;
+  --accent-primary-soft: rgba(232, 177, 73, 0.14);
+  --accent-primary-border: rgba(232, 177, 73, 0.38);
+
+  --accent-valid: #58D69B;
+  --accent-valid-soft: rgba(88, 214, 155, 0.14);
+  --accent-valid-border: rgba(88, 214, 155, 0.36);
+
+  --accent-danger: #FB7185;
+  --accent-danger-soft: rgba(251, 113, 133, 0.14);
+  --accent-danger-border: rgba(251, 113, 133, 0.38);
+
+  --accent-warn: #FBBF24;
+  --accent-warn-soft: rgba(251, 191, 36, 0.14);
+  --accent-warn-border: rgba(251, 191, 36, 0.36);
+
+  --accent-fill-primary: #E5AE44;
+  --accent-fill-primary-hover: #F2C05C;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #BE2B47;
+  --on-accent-ink: #140F1C;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.45);
+  --shadow-drawer: 0 24px 64px rgba(5, 3, 12, 0.72);
+
+  --selection-bg: #E5AE44;
+  --selection-ink: #140F1C;
+  --focus-ring: #EEBA56;
+  --scrollbar-track: #1A1628;
+  --scrollbar-thumb: #413860;
+  --scrollbar-thumb-hover: #564B7D;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #413860;
+}
+
+/* 10. Midnight Signal (Hallmark Midnight + Unslop Ink Dark: Deep Oceanic Navy & Ice Telemetry) */
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --mood-ui-font: 'Inter', var(--font-sans);
+
+  --radius-panel: 6px;
+  --radius-card: 4px;
+  --radius-control: 4px;
+  --radius-pill: 4px;
+  --page-bg-pattern: radial-gradient(900px 380px at 85% 0%, rgba(56, 189, 248, 0.075), transparent 70%);
+  --topbar-border: 1px solid var(--border-strong);
+  --topbar-backdrop: saturate(160%) blur(18px);
+  --surface-top-rule: 1px solid var(--accent-primary-border);
+  --header-rule-weight: 1px solid var(--border-strong);
+
+  --bg-ground: #091221;
+  --bg-surface: #101D33;
+  --bg-subtle: #182A47;
+  --bg-tint: #14233C;
+  --bg-hover: #213659;
+  --glass-bg: rgba(16, 29, 51, 0.85);
+  --glass-drawer: rgba(16, 29, 51, 0.96);
+
+  --ink-primary: #EDF4FC;
+  --ink-secondary: #C4D5EA;
+  --ink-muted: #8FA8C8;
+
+  --border-hairline: rgba(148, 197, 255, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.30);
+
+  --spotlight-bg: #071429;
+  --spotlight-surface: #0E2240;
+  --spotlight-ink: #F4F9FF;
+  --spotlight-muted: #B6CFE8;
+  --spotlight-accent: #7DD3FC;
+  --spotlight-border: rgba(56, 189, 248, 0.36);
+
+  --rail-bg: rgba(13, 24, 43, 0.97);
+  --rail-surface: #182A47;
+  --rail-hover: #213659;
+  --rail-border: rgba(148, 197, 255, 0.16);
+  --rail-ink: #EDF4FC;
+  --rail-ink-secondary: #C4D5EA;
+  --rail-ink-muted: #8FA8C8;
+  --rail-active-bg: #38BDF8;
+  --rail-active-ink: #071221;
+  --rail-active-muted: rgba(7, 18, 33, 0.78);
+
+  --accent-primary: #52C8FA;
+  --accent-primary-hover: #7DD8FC;
+  --accent-primary-soft: rgba(56, 189, 248, 0.14);
+  --accent-primary-border: rgba(56, 189, 248, 0.36);
+
+  --accent-valid: #4ADE80;
+  --accent-valid-soft: rgba(74, 222, 128, 0.13);
+  --accent-valid-border: rgba(74, 222, 128, 0.34);
+
+  --accent-danger: #FB7185;
+  --accent-danger-soft: rgba(251, 113, 133, 0.14);
+  --accent-danger-border: rgba(251, 113, 133, 0.36);
+
+  --accent-warn: #FBBF24;
+  --accent-warn-soft: rgba(251, 191, 36, 0.13);
+  --accent-warn-border: rgba(251, 191, 36, 0.34);
+
+  --accent-fill-primary: #38BDF8;
+  --accent-fill-primary-hover: #60CBFA;
+  --accent-fill-valid: #166534;
+  --accent-fill-danger: #BE123C;
+  --on-accent-ink: #071221;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: 0 1px 4px rgba(4, 10, 22, 0.55);
+  --shadow-drawer: 0 24px 64px rgba(4, 10, 22, 0.72);
+
+  --selection-bg: #38BDF8;
+  --selection-ink: #071221;
+  --focus-ring: #52C8FA;
+  --scrollbar-track: #101D33;
+  --scrollbar-thumb: #2D466E;
+  --scrollbar-thumb-hover: #3B5B8F;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #2D466E;
+}
+
+/* ==========================================================================
+   ARCHITECTURAL SURFACE APPLICATION ACROSS ALL 10 WEBSITE DESIGN MOODS
+   Uses (0,2,0) specificity cleanly so one sheet governs every Codex portal.
+   ========================================================================== */
+:root body {
+  background-image: var(--page-bg-pattern, none);
+  background-size: 28px 28px;
+}
+
+[data-theme='atelier'] body,
+[data-theme='matcha'] body,
+[data-theme='chocolate'] body,
+[data-theme='lumen'] body,
+[data-theme='midnight'] body {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+[data-theme] .topbar {
+  border-bottom: var(--topbar-border, 1px solid var(--border-hairline));
+  -webkit-backdrop-filter: var(--topbar-backdrop, saturate(180%) blur(22px));
+  backdrop-filter: var(--topbar-backdrop, saturate(180%) blur(22px));
+}
+
+[data-theme] .topbar-tabs {
+  border-radius: var(--radius-pill, 999px);
+}
+
+[data-theme] .topbar-tab,
+[data-theme] .topbar-domain-pill,
+[data-theme] .topbar-scholia-pill,
+[data-theme] .topbar-typo-btn,
+[data-theme] .topbar-network-btn,
+[data-theme] .btn,
+[data-theme] .filter-pill,
+[data-theme] .ledger-pill,
+[data-theme] .booklist-cat-pill,
+[data-theme] .booklist-badge,
+[data-theme] .topbar-count-pill {
+  border-radius: var(--radius-pill, 999px);
+}
+
+[data-theme] .surface-panel,
+[data-theme] .booklist-hero,
+[data-theme] .typo-popover {
+  border-radius: var(--radius-panel, 18px);
+  border: var(--card-border, 1px solid transparent);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme] .specimen-panel,
+[data-theme] .protocol-panel,
+[data-theme] .worked-case-panel,
+[data-theme] .question-panel,
+[data-theme] .booklist-card,
+[data-theme] .codex-eco-card,
+[data-theme] .booklist-neuro-pill,
+[data-theme] .ladder-row {
+  border-radius: var(--radius-card, 14px);
+}
+
+[data-theme] .suite-header {
+  border-bottom: var(--header-rule-weight, 1px solid var(--border-hairline));
+}
+
+[data-theme='editorial'] .surface-panel,
+[data-theme='editorial'] .booklist-hero,
+[data-theme='blueprint'] .surface-panel,
+[data-theme='blueprint'] .booklist-hero {
+  border-top: var(--surface-top-rule);
+}
+
+[data-theme] .booklist-search-box input,
+[data-theme] .booklist-select,
+[data-theme] .booklist-chip,
+[data-theme] .typo-segmented,
+[data-theme] .typo-font-btn,
+[data-theme] .option-btn {
+  border-radius: var(--radius-control, 10px);
+}
+
+[data-theme='editorial'] .codex-eco-card.is-current,
+[data-theme='blueprint'] .codex-eco-card.is-current {
+  border-left: 3px solid var(--accent-primary);
+}
+
+/* ==========================================================================
+   SETTINGS POPOVER: 10 WEBSITE DESIGN MOODS SHOWCASE & DRAWER PICKER
+   ========================================================================== */
+[data-theme] .typo-popover {
+  width: min(468px, calc(100vw - 24px));
+  box-shadow: var(--shadow-drawer);
+}
+
+.mood-section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mood-controls-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mood-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-ground);
+  color: var(--ink-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.mood-sync-btn.is-active {
+  background-color: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mood-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-ground);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.mood-card:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.mood-card.is-active {
+  background-color: var(--accent-primary-soft);
+  border-color: var(--accent-primary);
+}
+
+.mood-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.mood-card-name {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.mood-card.is-active .mood-card-name {
+  color: var(--accent-primary);
+}
+
+.mood-swatch-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.mood-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.mood-card-vibe {
+  font-size: 0.67rem;
+  line-height: 1.3;
+  color: var(--ink-secondary);
+}
+
+.mood-card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  line-height: 1.2;
+  color: var(--ink-muted);
+}
+
+/* Compact 10-mood Drawer Switcher */
+[data-theme] .theme-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+[data-theme] .theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--radius-control, 8px);
+  border: 1px solid var(--rail-border, var(--border-hairline));
+  background-color: var(--rail-surface, var(--bg-surface));
+  color: var(--rail-ink-secondary, var(--ink-secondary));
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+[data-theme] .theme-btn:hover {
+  background-color: var(--rail-hover, var(--bg-subtle));
+  color: var(--rail-ink, var(--ink-primary));
+}
+
+[data-theme] .theme-btn.is-active {
+  background-color: var(--rail-active-bg, var(--accent-fill-primary));
+  border-color: var(--rail-active-bg, var(--accent-fill-primary));
+  color: var(--rail-active-ink, var(--on-accent-ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-card,
+  .mood-sync-btn,
+  [data-theme] .theme-btn {
+    transition: none;
+  }
 }

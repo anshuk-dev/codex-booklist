@@ -23,6 +23,7 @@ import {
   type TypographyScopeId,
   type TypographySettings,
 } from '../utils/storage';
+import { DESIGN_MOODS, type DesignMoodMeta } from '../data/designMoods';
 import { RichText } from './RichText';
 
 interface TypographyPopoverProps {
@@ -33,17 +34,12 @@ interface TypographyPopoverProps {
 }
 
 type FontCategory = 'all' | 'serif' | 'sans' | 'mono';
+type MoodPolarityFilter = 'all' | 'light' | 'dark';
 
 const DESKTOP_WIDTH_OPTIONS: { id: DesktopWidthId; label: string; hint: string }[] = [
   { id: 'focused', label: 'Centered', hint: '1120px' },
   { id: 'wide', label: 'Wide', hint: '1440px' },
   { id: 'full', label: 'Full Screen', hint: '100%' },
-];
-
-const THEME_QUICK_OPTIONS: { id: ThemeId; label: string }[] = [
-  { id: 'titanium', label: 'Titanium' },
-  { id: 'obsidian', label: 'Obsidian' },
-  { id: 'vellum', label: 'Vellum' },
 ];
 
 const FONT_OPTIONS: {
@@ -53,6 +49,7 @@ const FONT_OPTIONS: {
   category: Exclude<FontCategory, 'all'>;
 }[] = [
   { id: 'newsreader', label: 'Newsreader', sample: 'Editorial Serif', category: 'serif' },
+  { id: 'source', label: 'Source Serif 4', sample: 'Broadsheet Press', category: 'serif' },
   { id: 'garamond', label: 'EB Garamond', sample: 'Classical Book', category: 'serif' },
   { id: 'spectral', label: 'Spectral', sample: 'Screen Serif', category: 'serif' },
   { id: 'lora', label: 'Lora', sample: 'Literary Warm', category: 'serif' },
@@ -68,6 +65,9 @@ const FONT_OPTIONS: {
 const HEADING_OPTIONS: { id: HeadingFontId; label: string }[] = [
   { id: 'match', label: 'Match Body' },
   { id: 'newsreader', label: 'Newsreader' },
+  { id: 'bricolage', label: 'Bricolage' },
+  { id: 'fraunces', label: 'Fraunces' },
+  { id: 'instrument', label: 'Instrument' },
   { id: 'playfair', label: 'Playfair' },
   { id: 'cormorant', label: 'Cormorant' },
   { id: 'baskerville', label: 'Baskerville' },
@@ -128,10 +128,29 @@ export function TypographyPopover({
 }: TypographyPopoverProps) {
   const [open, setOpen] = useState(false);
   const [fontCategory, setFontCategory] = useState<FontCategory>('all');
+  const [moodFilter, setMoodFilter] = useState<MoodPolarityFilter>('all');
+  const [syncMoodFonts, setSyncMoodFonts] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(() =>
     typeof document !== 'undefined' ? Boolean(document.fullscreenElement) : false,
   );
   const wrapRef = useRef<HTMLDivElement>(null);
+
+  const visibleMoods = useMemo(() => {
+    if (moodFilter === 'all') return DESIGN_MOODS;
+    return DESIGN_MOODS.filter((m) => m.polarity === moodFilter);
+  }, [moodFilter]);
+
+  const handleSelectMood = (mood: DesignMoodMeta) => {
+    if (!onSelectTheme) return;
+    onSelectTheme(mood.id);
+    if (syncMoodFonts) {
+      onChange({
+        ...settings,
+        font: mood.recommendedFont,
+        headingFont: mood.recommendedHeading,
+      });
+    }
+  };
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -282,22 +301,87 @@ export function TypographyPopover({
 
           {theme && onSelectTheme && (
             <div className="typo-group">
-              <div className="typo-group-label">Appearance Mood</div>
-              <div
-                className="typo-segmented"
-                role="group"
-                aria-label="Appearance theme"
-              >
-                {THEME_QUICK_OPTIONS.map((opt) => (
+              <div className="mood-section-bar">
+                <span className="typo-group-label">
+                  Website Design Mood ({DESIGN_MOODS.length})
+                </span>
+                <div className="mood-controls-row">
                   <button
-                    key={opt.id}
                     type="button"
-                    className={`typo-seg-btn ${theme === opt.id ? 'is-active' : ''}`}
-                    onClick={() => onSelectTheme(opt.id)}
+                    className={`mood-sync-btn ${syncMoodFonts ? 'is-active' : ''}`}
+                    onClick={() => setSyncMoodFonts((prev) => !prev)}
+                    aria-pressed={syncMoodFonts}
+                    title="Pair recommended display & reading typefaces when switching moods"
                   >
-                    {opt.label}
+                    <span>Pair Fonts</span>
                   </button>
-                ))}
+                  <div
+                    className="typo-cat-pills"
+                    role="group"
+                    aria-label="Filter website moods by brightness"
+                  >
+                    {(['all', 'light', 'dark'] as const).map((pol) => (
+                      <button
+                        key={pol}
+                        type="button"
+                        className={`typo-cat-pill ${moodFilter === pol ? 'is-active' : ''}`}
+                        onClick={() => setMoodFilter(pol)}
+                      >
+                        {pol === 'all' ? 'All' : pol === 'light' ? 'Light' : 'Dark'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div
+                className="mood-grid"
+                role="group"
+                aria-label="Website design mood presets"
+              >
+                {visibleMoods.map((mood) => {
+                  const isSelected = theme === mood.id;
+                  return (
+                    <button
+                      key={mood.id}
+                      type="button"
+                      className={`mood-card ${isSelected ? 'is-active' : ''}`}
+                      onClick={() => handleSelectMood(mood)}
+                      aria-pressed={isSelected}
+                      title={`${mood.name} (${mood.inspiration}) — ${mood.geometry}`}
+                    >
+                      <div className="mood-card-head">
+                        <span className="mood-card-name">{mood.name}</span>
+                        <span className="mood-swatch-strip" aria-hidden="true">
+                          <span
+                            className="mood-dot"
+                            style={{
+                              backgroundColor: mood.swatches.ground,
+                              borderRadius: mood.radiusPreview,
+                            }}
+                          />
+                          <span
+                            className="mood-dot"
+                            style={{
+                              backgroundColor: mood.swatches.surface,
+                              borderRadius: mood.radiusPreview,
+                            }}
+                          />
+                          <span
+                            className="mood-dot"
+                            style={{
+                              backgroundColor: mood.swatches.accent,
+                              borderRadius: mood.radiusPreview,
+                            }}
+                          />
+                        </span>
+                      </div>
+                      <span className="mood-card-vibe">{mood.vibe}</span>
+                      <span className="mood-card-meta">
+                        {mood.polarity === 'dark' ? 'Dark' : 'Light'} · {mood.inspiration}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

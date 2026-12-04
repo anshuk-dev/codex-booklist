@@ -1,4 +1,6 @@
-export type ThemeId = 'titanium' | 'obsidian' | 'vellum';
+import { isThemeId, normalizeThemeId, type ThemeId } from '../data/designMoods';
+
+export type { ThemeId };
 
 export type ReadingFontId =
   | 'newsreader'
@@ -8,6 +10,7 @@ export type ReadingFontId =
   | 'baskerville'
   | 'cormorant'
   | 'merriweather'
+  | 'source'
   | 'sans'
   | 'inter'
   | 'atkinson'
@@ -21,6 +24,9 @@ export type HeadingFontId =
   | 'baskerville'
   | 'garamond'
   | 'merriweather'
+  | 'bricolage'
+  | 'fraunces'
+  | 'instrument'
   | 'sans';
 
 export type ReadingSizeId =
@@ -76,6 +82,7 @@ export const READING_FONT_VALUES: Record<ReadingFontId, string> = {
   baskerville: "'Libre Baskerville', Georgia, serif",
   cormorant: "'Cormorant Garamond', Georgia, serif",
   merriweather: "'Merriweather', Georgia, serif",
+  source: "'Source Serif 4', 'Newsreader', Georgia, serif",
   sans: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   inter: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   atkinson: "'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif",
@@ -89,6 +96,9 @@ export const HEADING_FONT_VALUES: Record<Exclude<HeadingFontId, 'match'>, string
   baskerville: "'Libre Baskerville', Georgia, serif",
   garamond: "'EB Garamond', Georgia, serif",
   merriweather: "'Merriweather', Georgia, serif",
+  bricolage: "'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif",
+  fraunces: "'Fraunces', 'Newsreader', Georgia, serif",
+  instrument: "'Instrument Serif', 'Newsreader', Georgia, serif",
   sans: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
 };
 
@@ -135,16 +145,16 @@ export const DESKTOP_WIDTH_VALUES: Record<DesktopWidthId, string> = {
 export function loadTheme(): ThemeId {
   try {
     const param = new URLSearchParams(window.location.search).get('theme');
-    if (param === 'titanium' || param === 'obsidian' || param === 'vellum') {
-      return param;
+    if (param && isThemeId(param.toLowerCase())) {
+      return normalizeThemeId(param);
     }
   } catch {
     // ignore URL errors
   }
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'titanium' || saved === 'obsidian' || saved === 'vellum') {
-      return saved;
+    if (saved) {
+      return normalizeThemeId(saved);
     }
   } catch {
     // ignore storage errors

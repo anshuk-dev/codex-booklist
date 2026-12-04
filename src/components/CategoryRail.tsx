@@ -5,6 +5,7 @@ import {
   COMPANION_LIBRARIES,
   buildCodexHref,
 } from '../data/codexNetwork';
+import { DESIGN_MOODS } from '../data/designMoods';
 import type { BookSourceId, PrimaryCategoryId } from '../types/booklist';
 import type { ThemeId, TypographySettings } from '../utils/storage';
 
@@ -238,17 +239,28 @@ export function CategoryRail({
         </div>
 
         <div className="suite-rail-footer">
-          <div className="theme-switcher" role="group" aria-label="Surface theme">
-            {(['titanium', 'obsidian', 'vellum'] as ThemeId[]).map((t) => (
-              <button
-                key={t}
-                type="button"
-                className={`theme-pill${theme === t ? ' is-active' : ''}`}
-                onClick={() => onSelectTheme(t)}
-              >
-                {t[0].toUpperCase() + t.slice(1)}
-              </button>
-            ))}
+          <span className="theme-switcher-label">Website Design Mood (10)</span>
+          <div className="theme-switcher" role="group" aria-label="Website design mood">
+            {DESIGN_MOODS.map((opt) => {
+              const active = theme === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`theme-btn${active ? ' is-active' : ''}`}
+                  onClick={() => onSelectTheme(opt.id)}
+                  title={`${opt.name} — ${opt.vibe}`}
+                  aria-pressed={active}
+                >
+                  <span className="theme-swatch-row" aria-hidden="true">
+                    <span className="theme-swatch" style={{ backgroundColor: opt.swatches.surface }} />
+                    <span className="theme-swatch" style={{ backgroundColor: opt.swatches.ink }} />
+                    <span className="theme-swatch" style={{ backgroundColor: opt.swatches.accent }} />
+                  </span>
+                  <span>{opt.shortLabel}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </aside>
