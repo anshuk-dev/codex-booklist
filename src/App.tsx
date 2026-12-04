@@ -6,6 +6,7 @@ import {
   COMPANION_LIBRARIES,
   buildCodexHref,
 } from './data/codexNetwork';
+import { getMoodMeta } from './data/designMoods';
 import type {
   BookCatalogItem,
   BookSourceId,
@@ -67,7 +68,9 @@ export function App() {
   const bookmarkSet = useMemo(() => new Set(bookmarks), [bookmarks]);
 
   useEffect(() => {
+    const moodMeta = getMoodMeta(theme);
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-ux', moodMeta.uxId);
     saveTheme(theme);
   }, [theme]);
 

@@ -303,7 +303,7 @@ export function TypographyPopover({
             <div className="typo-group">
               <div className="mood-section-bar">
                 <span className="typo-group-label">
-                  Website Design Mood ({DESIGN_MOODS.length})
+                  UI/UX Layout &amp; Mood ({DESIGN_MOODS.length})
                 </span>
                 <div className="mood-controls-row">
                   <button
@@ -377,7 +377,7 @@ export function TypographyPopover({
                       </div>
                       <span className="mood-card-vibe">{mood.vibe}</span>
                       <span className="mood-card-meta">
-                        {mood.polarity === 'dark' ? 'Dark' : 'Light'} · {mood.inspiration}
+                        {mood.uxBadge}
                       </span>
                     </button>
                   );

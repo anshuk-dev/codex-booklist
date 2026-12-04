@@ -10,6 +10,18 @@ export type ThemeId =
   | 'lumen'
   | 'midnight';
 
+export type UxArchitectureId =
+  | 'cupertino-dock'
+  | 'bottom-dock'
+  | 'codex-spread'
+  | 'swiss-broadsheet'
+  | 'sidebar-rail'
+  | 'zen-column'
+  | 'split-desk'
+  | 'cad-matrix'
+  | 'spotlight-stage'
+  | 'telemetry-ide';
+
 export type MoodReadingFontId =
   | 'newsreader'
   | 'garamond'
@@ -39,8 +51,10 @@ export type MoodHeadingFontId =
 
 export interface DesignMoodMeta {
   id: ThemeId;
+  uxId: UxArchitectureId;
   name: string;
   shortLabel: string;
+  uxBadge: string;
   polarity: 'light' | 'dark';
   vibe: string;
   geometry: string;
@@ -59,11 +73,13 @@ export interface DesignMoodMeta {
 export const DESIGN_MOODS: DesignMoodMeta[] = [
   {
     id: 'titanium',
+    uxId: 'cupertino-dock',
     name: 'Titanium Studio',
     shortLabel: 'Titanium',
+    uxBadge: 'Topbar · 4-Col Bento',
     polarity: 'light',
-    vibe: 'Satin aluminum & glass clarity',
-    geometry: '18px soft panels · Pill chrome',
+    vibe: 'Sticky top bar, centered hero & 4-up Bento showcase',
+    geometry: '18px panels · Pill chrome',
     inspiration: 'Cupertino · Unslop',
     radiusPreview: '10px',
     swatches: {
@@ -77,11 +93,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'obsidian',
-    name: 'Obsidian Darkroom',
+    uxId: 'bottom-dock',
+    name: 'Obsidian Console',
     shortLabel: 'Obsidian',
+    uxBadge: 'Bottom Dock · Cockpit',
     polarity: 'dark',
-    vibe: 'Anodized graphite night console',
-    geometry: '12px surfaces · 1px razor borders',
+    vibe: 'Floating bottom nav dock, left cockpit hero & asymmetric split',
+    geometry: 'Floating dock · 1px dark',
     inspiration: 'Unslop Graphite · Hallmark Console',
     radiusPreview: '8px',
     swatches: {
@@ -95,11 +113,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'vellum',
-    name: 'Vellum Codex',
+    uxId: 'codex-spread',
+    name: 'Vellum Folio',
     shortLabel: 'Vellum',
+    uxBadge: 'Bookplate · Right Notes',
     polarity: 'light',
-    vibe: 'Warm archival manuscript stock',
-    geometry: '6px classical folio · Cobalt rules',
+    vibe: 'Double-ruled bookplate, stacked chapters & right marginalia',
+    geometry: '1-col chapters · 6px folio',
     inspiration: 'Hallmark Vellum · Oxford Press',
     radiusPreview: '4px',
     swatches: {
@@ -113,11 +133,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'editorial',
-    name: 'Broadsheet Editorial',
+    uxId: 'swiss-broadsheet',
+    name: 'Swiss Broadsheet',
     shortLabel: 'Editorial',
+    uxBadge: 'Split Masthead · 0px Matrix',
     polarity: 'light',
-    vibe: 'Swiss uncoated print & forest ink',
-    geometry: '0px sharp print · 2px column header rule',
+    vibe: '65/35 asymmetric masthead, underlined nav & gapless 2×2 grid',
+    geometry: '0px rules · Hairline print grid',
     inspiration: 'Hallmark Editorial · Newsprint',
     radiusPreview: '0px',
     swatches: {
@@ -131,11 +153,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'atelier',
+    uxId: 'sidebar-rail',
     name: 'Limewash Atelier',
     shortLabel: 'Atelier',
+    uxBadge: 'Docked Left Rail · 2-Col',
     polarity: 'light',
-    vibe: 'Sunlit limestone & terracotta clay',
-    geometry: '3px architectural block · Warm mineral border',
+    vibe: 'Persistent left vertical nav sidebar & wide studio gallery',
+    geometry: 'Left rail · 3px stone cards',
     inspiration: 'Hallmark Atelier · Warm Linen',
     radiusPreview: '2px',
     swatches: {
@@ -149,11 +173,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'matcha',
-    name: 'Matcha Botanical',
+    uxId: 'zen-column',
+    name: 'Matcha Sanctuary',
     shortLabel: 'Matcha',
+    uxBadge: 'Zen 1-Col · Timeline Path',
     polarity: 'light',
-    vibe: 'Serene washi green & bamboo ink',
-    geometry: '16px organic pillow · Soft daylight depth',
+    vibe: 'Centered 820px slow-reading flow & vertical stepping path',
+    geometry: 'Single column · Floating header',
     inspiration: 'Astryx Matcha · Hallmark Garden',
     radiusPreview: '11px',
     swatches: {
@@ -167,11 +193,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'chocolate',
-    name: 'Espresso Study',
+    uxId: 'split-desk',
+    name: 'Espresso Desk',
     shortLabel: 'Chocolate',
+    uxBadge: 'Dual-Scroll Split · Shelf',
     polarity: 'dark',
-    vibe: 'Roasted cacao wood & burnished amber',
-    geometry: '10px library joints · Warm lamp elevation',
+    vibe: 'Compact horizontal header, scroll shelf & dual independent panes',
+    geometry: 'Split scroll IDE · 10px wood',
     inspiration: 'Astryx Chocolate · Unslop Warm Dark',
     radiusPreview: '6px',
     swatches: {
@@ -185,11 +213,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'blueprint',
+    uxId: 'cad-matrix',
     name: 'Hairline Blueprint',
     shortLabel: 'Blueprint',
+    uxBadge: 'Flipped Nav · Spec Ledger',
     polarity: 'light',
-    vibe: 'Prussian drafting grid & hairline rule',
-    geometry: '0px isometric grid · 1px technical ink',
+    vibe: 'Reversed CAD toolbar, right index & zero-gap tabular ledger',
+    geometry: '28px grid · 0px CAD crosshairs',
     inspiration: 'Hairline Engine · Hallmark Blueprint',
     radiusPreview: '0px',
     swatches: {
@@ -203,11 +233,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'lumen',
-    name: 'Lumen Nocturne',
+    uxId: 'spotlight-stage',
+    name: 'Lumen Stage',
     shortLabel: 'Lumen',
+    uxBadge: 'Pill Island · 1+3 Spotlight',
     polarity: 'dark',
-    vibe: 'Velvet plum night & molten brass',
-    geometry: '12px twilight panels · Gold hairline rim',
+    vibe: 'Detached pill header & full-width spotlight stage above 3-col bento',
+    geometry: '1+3 hero stage · Molten brass',
     inspiration: 'Hallmark Lumen · Smoked Glass',
     radiusPreview: '8px',
     swatches: {
@@ -221,11 +253,13 @@ export const DESIGN_MOODS: DesignMoodMeta[] = [
   },
   {
     id: 'midnight',
-    name: 'Midnight Signal',
+    uxId: 'telemetry-ide',
+    name: 'Midnight Telemetry',
     shortLabel: 'Midnight',
+    uxBadge: '44px Strip · 3-Col Dense',
     polarity: 'dark',
-    vibe: 'Deep oceanic navy & ice telemetry',
-    geometry: '4px sharp deck · Crisp cyan instrumentation',
+    vibe: '44px header, 1-line inline telemetry strip & dense 3-col cards',
+    geometry: 'Dense IDE · Right sticky rail',
     inspiration: 'Hallmark Midnight · Unslop Ink Dark',
     radiusPreview: '3px',
     swatches: {
@@ -266,4 +300,8 @@ export function normalizeThemeId(value: string | null | undefined): ThemeId {
     return LEGACY_THEME_ALIASES[lowered];
   }
   return 'titanium';
+}
+
+export function getMoodMeta(themeId: ThemeId): DesignMoodMeta {
+  return DESIGN_MOODS.find((m) => m.id === themeId) ?? DESIGN_MOODS[0];
 }
