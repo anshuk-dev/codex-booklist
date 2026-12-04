@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Maximize2, Minimize2, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
+import { Maximize2, Minimize2, RotateCcw, Shuffle, SlidersHorizontal, X } from 'lucide-react';
 import {
   DEFAULT_TYPOGRAPHY,
   DESKTOP_WIDTH_VALUES,
@@ -22,8 +22,15 @@ import {
   type ThemeId,
   type TypographyScopeId,
   type TypographySettings,
+  type UxArchitectureId,
 } from '../utils/storage';
-import { DESIGN_MOODS, type DesignMoodMeta } from '../data/designMoods';
+import {
+  DESIGN_MOODS,
+  UX_ARCHITECTURES,
+  getMoodMeta,
+  getUxMeta,
+  type DesignMoodMeta,
+} from '../data/designMoods';
 import { RichText } from './RichText';
 
 interface TypographyPopoverProps {
@@ -31,6 +38,8 @@ interface TypographyPopoverProps {
   onChange: (next: TypographySettings) => void;
   theme?: ThemeId;
   onSelectTheme?: (theme: ThemeId) => void;
+  ux?: UxArchitectureId;
+  onSelectUx?: (ux: UxArchitectureId) => void;
 }
 
 type FontCategory = 'all' | 'serif' | 'sans' | 'mono';
@@ -125,11 +134,14 @@ export function TypographyPopover({
   onChange,
   theme,
   onSelectTheme,
+  ux,
+  onSelectUx,
 }: TypographyPopoverProps) {
   const [open, setOpen] = useState(false);
   const [fontCategory, setFontCategory] = useState<FontCategory>('all');
   const [moodFilter, setMoodFilter] = useState<MoodPolarityFilter>('all');
   const [syncMoodFonts, setSyncMoodFonts] = useState(true);
+  const [syncUxWithUi, setSyncUxWithUi] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(() =>
     typeof document !== 'undefined' ? Boolean(document.fullscreenElement) : false,
   );
@@ -140,14 +152,50 @@ export function TypographyPopover({
     return DESIGN_MOODS.filter((m) => m.polarity === moodFilter);
   }, [moodFilter]);
 
+  const lightMoodCount = useMemo(
+    () => DESIGN_MOODS.filter((m) => m.polarity === 'light').length,
+    [],
+  );
+  const darkMoodCount = useMemo(
+    () => DESIGN_MOODS.filter((m) => m.polarity === 'dark').length,
+    [],
+  );
+
+  const activeMoodMeta = theme ? getMoodMeta(theme) : DESIGN_MOODS[0];
+  const activeUxMeta = ux ? getUxMeta(ux) : getUxMeta(activeMoodMeta.uxId);
+
   const handleSelectMood = (mood: DesignMoodMeta) => {
     if (!onSelectTheme) return;
     onSelectTheme(mood.id);
+    if (syncUxWithUi && onSelectUx) {
+      onSelectUx(mood.uxId);
+    }
     if (syncMoodFonts) {
       onChange({
         ...settings,
         font: mood.recommendedFont,
         headingFont: mood.recommendedHeading,
+      });
+    }
+  };
+
+  const handleShuffleCombo = () => {
+    if (!onSelectTheme) return;
+    const nextUi =
+      DESIGN_MOODS[Math.floor(Math.random() * DESIGN_MOODS.length)] ??
+      DESIGN_MOODS[0];
+    const nextUx =
+      UX_ARCHITECTURES[Math.floor(Math.random() * UX_ARCHITECTURES.length)] ??
+      UX_ARCHITECTURES[0];
+    onSelectTheme(nextUi.id);
+    if (onSelectUx) {
+      onSelectUx(nextUx.id);
+    }
+    if (syncMoodFonts) {
+      onChange({
+        ...settings,
+        font: nextUi.recommendedFont,
+        headingFont: nextUi.recommendedHeading,
       });
     }
   };
@@ -300,21 +348,55 @@ export function TypographyPopover({
           </div>
 
           {theme && onSelectTheme && (
-            <div className="typo-group">
-              <div className="mood-section-bar">
-                <span className="typo-group-label">
-                  UI/UX Layout &amp; Mood ({DESIGN_MOODS.length})
-                </span>
-                <div className="mood-controls-row">
+            <>
+              <div className="combo-banner">
+                <div className="combo-formula">
+                  <span className="combo-formula-label">
+                    UI × UX MATRIX ({DESIGN_MOODS.length} × {UX_ARCHITECTURES.length} ={' '}
+                    {DESIGN_MOODS.length * UX_ARCHITECTURES.length} COMBINATIONS)
+                  </span>
+                  <span className="combo-formula-active">
+                    {activeMoodMeta.name} × {activeUxMeta.name}
+                  </span>
+                </div>
+                <div className="combo-actions">
                   <button
                     type="button"
                     className={`mood-sync-btn ${syncMoodFonts ? 'is-active' : ''}`}
                     onClick={() => setSyncMoodFonts((prev) => !prev)}
                     aria-pressed={syncMoodFonts}
-                    title="Pair recommended display & reading typefaces when switching moods"
+                    title="Pair recommended display & reading typefaces when switching UI themes"
                   >
                     <span>Pair Fonts</span>
                   </button>
+                  {onSelectUx && (
+                    <button
+                      type="button"
+                      className={`mood-sync-btn ${syncUxWithUi ? 'is-active' : ''}`}
+                      onClick={() => setSyncUxWithUi((prev) => !prev)}
+                      aria-pressed={syncUxWithUi}
+                      title="Keep UX layout fixed (off) for free permutation, or auto-switch UX when picking a UI (on)"
+                    >
+                      <span>Pair UX</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="combo-shuffle-btn"
+                    onClick={handleShuffleCombo}
+                    title="Pick a random UI visual world paired with a random UX layout architecture"
+                  >
+                    <Shuffle size={12} aria-hidden="true" />
+                    <span>Shuffle Mix</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="typo-group">
+                <div className="mood-section-bar">
+                  <span className="typo-group-label">
+                    1. UI Visual World ({DESIGN_MOODS.length}: {lightMoodCount} Light · {darkMoodCount} Dark)
+                  </span>
                   <div
                     className="typo-cat-pills"
                     role="group"
@@ -327,63 +409,102 @@ export function TypographyPopover({
                         className={`typo-cat-pill ${moodFilter === pol ? 'is-active' : ''}`}
                         onClick={() => setMoodFilter(pol)}
                       >
-                        {pol === 'all' ? 'All' : pol === 'light' ? 'Light' : 'Dark'}
+                        {pol === 'all'
+                          ? `All (${DESIGN_MOODS.length})`
+                          : pol === 'light'
+                            ? `Light (${lightMoodCount})`
+                            : `Dark (${darkMoodCount})`}
                       </button>
                     ))}
                   </div>
                 </div>
-              </div>
-              <div
-                className="mood-grid"
-                role="group"
-                aria-label="Website design mood presets"
-              >
-                {visibleMoods.map((mood) => {
-                  const isSelected = theme === mood.id;
-                  return (
-                    <button
-                      key={mood.id}
-                      type="button"
-                      className={`mood-card ${isSelected ? 'is-active' : ''}`}
-                      onClick={() => handleSelectMood(mood)}
-                      aria-pressed={isSelected}
-                      title={`${mood.name} (${mood.inspiration}) — ${mood.geometry}`}
-                    >
-                      <div className="mood-card-head">
-                        <span className="mood-card-name">{mood.name}</span>
-                        <span className="mood-swatch-strip" aria-hidden="true">
-                          <span
-                            className="mood-dot"
-                            style={{
-                              backgroundColor: mood.swatches.ground,
-                              borderRadius: mood.radiusPreview,
-                            }}
-                          />
-                          <span
-                            className="mood-dot"
-                            style={{
-                              backgroundColor: mood.swatches.surface,
-                              borderRadius: mood.radiusPreview,
-                            }}
-                          />
-                          <span
-                            className="mood-dot"
-                            style={{
-                              backgroundColor: mood.swatches.accent,
-                              borderRadius: mood.radiusPreview,
-                            }}
-                          />
+                <div
+                  className="mood-grid"
+                  role="group"
+                  aria-label="UI visual mood themes"
+                >
+                  {visibleMoods.map((mood) => {
+                    const isSelected = theme === mood.id;
+                    return (
+                      <button
+                        key={mood.id}
+                        type="button"
+                        className={`mood-card ${isSelected ? 'is-active' : ''}`}
+                        onClick={() => handleSelectMood(mood)}
+                        aria-pressed={isSelected}
+                        title={`${mood.name} (${mood.inspiration}) — ${mood.geometry}`}
+                      >
+                        <div className="mood-card-head">
+                          <span className="mood-card-name">{mood.name}</span>
+                          <span className="mood-swatch-strip" aria-hidden="true">
+                            <span
+                              className="mood-dot"
+                              style={{
+                                backgroundColor: mood.swatches.ground,
+                                borderRadius: mood.radiusPreview,
+                              }}
+                            />
+                            <span
+                              className="mood-dot"
+                              style={{
+                                backgroundColor: mood.swatches.surface,
+                                borderRadius: mood.radiusPreview,
+                              }}
+                            />
+                            <span
+                              className="mood-dot"
+                              style={{
+                                backgroundColor: mood.swatches.accent,
+                                borderRadius: mood.radiusPreview,
+                              }}
+                            />
+                          </span>
+                        </div>
+                        <span className="mood-card-vibe">{mood.vibe}</span>
+                        <span className="mood-card-meta">
+                          {mood.polarity === 'light' ? 'Light' : 'Dark'} · {mood.inspiration}
                         </span>
-                      </div>
-                      <span className="mood-card-vibe">{mood.vibe}</span>
-                      <span className="mood-card-meta">
-                        {mood.uxBadge}
-                      </span>
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+
+              {ux && onSelectUx && (
+                <div className="typo-group">
+                  <div className="mood-section-bar">
+                    <span className="typo-group-label">
+                      2. UX Layout Architecture ({UX_ARCHITECTURES.length} Layouts — mix with any UI)
+                    </span>
+                  </div>
+                  <div
+                    className="ux-grid"
+                    role="group"
+                    aria-label="UX layout architectures"
+                  >
+                    {UX_ARCHITECTURES.map((layout) => {
+                      const isSelected = ux === layout.id;
+                      return (
+                        <button
+                          key={layout.id}
+                          type="button"
+                          className={`mood-card ${isSelected ? 'is-active' : ''}`}
+                          onClick={() => onSelectUx(layout.id)}
+                          aria-pressed={isSelected}
+                          title={`${layout.name}: ${layout.summary}`}
+                        >
+                          <div className="mood-card-head">
+                            <span className="mood-card-name">{layout.name}</span>
+                            <span className="mood-ux-tag">{layout.tag}</span>
+                          </div>
+                          <span className="mood-card-vibe">{layout.summary}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </>
           )}
 
           <div className="typo-preview-box">

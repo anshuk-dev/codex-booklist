@@ -239,7 +239,7 @@ export function CategoryRail({
         </div>
 
         <div className="suite-rail-footer">
-          <span className="theme-switcher-label">Website Design Mood (10)</span>
+          <span className="theme-switcher-label">Website Design Mood ({DESIGN_MOODS.length})</span>
           <div className="theme-switcher" role="group" aria-label="Website design mood">
             {DESIGN_MOODS.map((opt) => {
               const active = theme === opt.id;

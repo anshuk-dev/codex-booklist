@@ -902,8 +902,838 @@ body {
   --rail-scrollbar-thumb: #2D466E;
 }
 
+/* 11. Sunlit Butter (Astryx Butter: Warm Buttermilk & Friendly Cobalt) */
+[data-theme='butter'] {
+  color-scheme: light;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+  --radius-panel: 16px;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --page-bg-pattern: radial-gradient(880px 380px at 18% 0%, rgba(250, 204, 21, 0.10), transparent 68%);
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(160%) blur(18px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
+
+  --bg-ground: #FCF6E3;
+  --bg-surface: #FFFDF6;
+  --bg-subtle: #F3EAD0;
+  --bg-tint: #FAF3DE;
+  --bg-hover: #EAE0BF;
+  --glass-bg: rgba(255, 253, 246, 0.85);
+  --glass-drawer: rgba(255, 253, 246, 0.96);
+
+  --ink-primary: #292011;
+  --ink-secondary: #4E4026;
+  --ink-muted: #706040;
+
+  --border-hairline: rgba(41, 32, 17, 0.12);
+  --border-strong: rgba(41, 32, 17, 0.24);
+
+  --spotlight-bg: #241C0E;
+  --spotlight-surface: #332815;
+  --spotlight-ink: #FFFDF6;
+  --spotlight-muted: #DFD2B2;
+  --spotlight-accent: #60A5FA;
+  --spotlight-border: rgba(255, 253, 246, 0.18);
+
+  --rail-bg: rgba(255, 253, 246, 0.96);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #F3EAD0;
+  --rail-border: rgba(41, 32, 17, 0.12);
+  --rail-ink: #292011;
+  --rail-ink-secondary: #4E4026;
+  --rail-ink-muted: #706040;
+  --rail-active-bg: #1D4ED8;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #1D4ED8;
+  --accent-primary-hover: #1E40AF;
+  --accent-primary-soft: #E8F0FE;
+  --accent-primary-border: #A4C0FA;
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+  --accent-danger: #C92A2A;
+  --accent-danger-soft: #FDF0F0;
+  --accent-danger-border: #F2B8B8;
+  --accent-warn: #8A4F00;
+  --accent-warn-soft: #FEF4DC;
+  --accent-warn-border: #ECD096;
+
+  --accent-fill-primary: #1D4ED8;
+  --accent-fill-primary-hover: #1E40AF;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #C92A2A;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: 0 2px 12px rgba(41, 32, 17, 0.05);
+  --shadow-hover: 0 8px 24px rgba(41, 32, 17, 0.09);
+  --shadow-pill: 0 1px 4px rgba(41, 32, 17, 0.08);
+  --shadow-drawer: 0 22px 56px rgba(41, 32, 17, 0.16);
+
+  --selection-bg: #1D4ED8;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #1D4ED8;
+  --scrollbar-track: #F3EAD0;
+  --scrollbar-thumb: #C9BD99;
+  --scrollbar-thumb-hover: #AD9F78;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #C9BD99;
+}
+
+/* 12. Cobalt Keycap (Hallmark Cobalt: Studio Snow & Tactile 3D Keycap Depth) */
+[data-theme='cobalt'] {
+  color-scheme: light;
+  --mood-ui-font: 'Inter', var(--font-sans);
+  --radius-panel: 10px;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-pill: 999px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid var(--border-strong);
+  --topbar-backdrop: saturate(160%) blur(18px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-strong);
+
+  --bg-ground: #F4F7FC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E8EEF8;
+  --bg-tint: #F9FBFF;
+  --bg-hover: #DCE6F5;
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-drawer: rgba(255, 255, 255, 0.96);
+
+  --ink-primary: #14213D;
+  --ink-secondary: #324364;
+  --ink-muted: #56688A;
+
+  --border-hairline: rgba(20, 33, 61, 0.14);
+  --border-strong: rgba(20, 33, 61, 0.28);
+
+  --spotlight-bg: #14213D;
+  --spotlight-surface: #1E3158;
+  --spotlight-ink: #F8FAFF;
+  --spotlight-muted: #B6C7E8;
+  --spotlight-accent: #60A5FA;
+  --spotlight-border: rgba(96, 165, 250, 0.34);
+
+  --rail-bg: rgba(255, 255, 255, 0.97);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #E8EEF8;
+  --rail-border: rgba(20, 33, 61, 0.14);
+  --rail-ink: #14213D;
+  --rail-ink-secondary: #324364;
+  --rail-ink-muted: #56688A;
+  --rail-active-bg: #0052FF;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #0052FF;
+  --accent-primary-hover: #003ECB;
+  --accent-primary-soft: #EBF2FF;
+  --accent-primary-border: #A8C5FF;
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+  --accent-danger: #C92A2A;
+  --accent-danger-soft: #FDF0F0;
+  --accent-danger-border: #F2B8B8;
+  --accent-warn: #945600;
+  --accent-warn-soft: #FEF5E7;
+  --accent-warn-border: #F0CFA0;
+
+  --accent-fill-primary: #0052FF;
+  --accent-fill-primary-hover: #003ECB;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #C92A2A;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid rgba(20, 33, 61, 0.16);
+  --shadow-card: 0 3px 0 rgba(20, 33, 61, 0.11);
+  --shadow-hover: 0 4px 0 rgba(0, 82, 255, 0.22);
+  --shadow-pill: 0 2px 0 rgba(20, 33, 61, 0.10);
+  --shadow-drawer: 0 22px 54px rgba(20, 33, 61, 0.18);
+
+  --selection-bg: #0052FF;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #0052FF;
+  --scrollbar-track: #E8EEF8;
+  --scrollbar-thumb: #B8C6DF;
+  --scrollbar-thumb-hover: #96AACD;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #B8C6DF;
+}
+
+/* 13. Coral Calm (Hallmark Coral: Warm Stone Chalk & Signal Coral) */
+[data-theme='coral'] {
+  color-scheme: light;
+  --mood-ui-font: 'Bricolage Grotesque', var(--font-sans);
+  --radius-panel: 12px;
+  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(150%) blur(16px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
+
+  --bg-ground: #F4F2F0;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAE6E2;
+  --bg-tint: #FAF9F7;
+  --bg-hover: #DED8D2;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-drawer: rgba(255, 255, 255, 0.96);
+
+  --ink-primary: #1F1D1C;
+  --ink-secondary: #48423F;
+  --ink-muted: #6C6460;
+
+  --border-hairline: rgba(31, 29, 28, 0.11);
+  --border-strong: rgba(31, 29, 28, 0.22);
+
+  --spotlight-bg: #211D1C;
+  --spotlight-surface: #2E2826;
+  --spotlight-ink: #FAF9F7;
+  --spotlight-muted: #CBBFBB;
+  --spotlight-accent: #FB8B7B;
+  --spotlight-border: rgba(251, 139, 123, 0.28);
+
+  --rail-bg: rgba(255, 255, 255, 0.96);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #EAE6E2;
+  --rail-border: rgba(31, 29, 28, 0.11);
+  --rail-ink: #1F1D1C;
+  --rail-ink-secondary: #48423F;
+  --rail-ink-muted: #6C6460;
+  --rail-active-bg: #C93B2B;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #C93B2B;
+  --accent-primary-hover: #A62F22;
+  --accent-primary-soft: #FCECE9;
+  --accent-primary-border: #F2B4AC;
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+  --accent-danger: #B91C1C;
+  --accent-danger-soft: #FEF2F2;
+  --accent-danger-border: #FECACA;
+  --accent-warn: #945600;
+  --accent-warn-soft: #FEF5E7;
+  --accent-warn-border: #F0CFA0;
+
+  --accent-fill-primary: #C93B2B;
+  --accent-fill-primary-hover: #A62F22;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #B91C1C;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: 0 1px 3px rgba(31, 29, 28, 0.08);
+  --shadow-drawer: 0 22px 54px rgba(31, 29, 28, 0.15);
+
+  --selection-bg: #C93B2B;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #C93B2B;
+  --scrollbar-track: #EAE6E2;
+  --scrollbar-thumb: #C5BEB7;
+  --scrollbar-thumb-hover: #A9A098;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #C5BEB7;
+}
+
+/* 14. Clinic Dose (Hallmark Dose: Pale Botanical Mint-Porcelain & Deep Spruce) */
+[data-theme='dose'] {
+  color-scheme: light;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+  --radius-panel: 12px;
+  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(160%) blur(18px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
+
+  --bg-ground: #EFF7F3;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E1EFE8;
+  --bg-tint: #F7FBF9;
+  --bg-hover: #D0E5DB;
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-drawer: rgba(255, 255, 255, 0.96);
+
+  --ink-primary: #0F2922;
+  --ink-secondary: #2B4C42;
+  --ink-muted: #507066;
+
+  --border-hairline: rgba(15, 41, 34, 0.11);
+  --border-strong: rgba(15, 41, 34, 0.22);
+
+  --spotlight-bg: #0F2922;
+  --spotlight-surface: #173B31;
+  --spotlight-ink: #F5FBF8;
+  --spotlight-muted: #A9CCC0;
+  --spotlight-accent: #5EEAD4;
+  --spotlight-border: rgba(94, 234, 212, 0.28);
+
+  --rail-bg: rgba(255, 255, 255, 0.96);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #E1EFE8;
+  --rail-border: rgba(15, 41, 34, 0.11);
+  --rail-ink: #0F2922;
+  --rail-ink-secondary: #2B4C42;
+  --rail-ink-muted: #507066;
+  --rail-active-bg: #0D7A56;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #0D7A56;
+  --accent-primary-hover: #095E42;
+  --accent-primary-soft: #E3F5EE;
+  --accent-primary-border: #97D8BE;
+  --accent-valid: #0D7A56;
+  --accent-valid-soft: #E3F5EE;
+  --accent-valid-border: #97D8BE;
+  --accent-danger: #C92A2A;
+  --accent-danger-soft: #FDF0F0;
+  --accent-danger-border: #F2B8B8;
+  --accent-warn: #945600;
+  --accent-warn-soft: #FEF5E7;
+  --accent-warn-border: #F0CFA0;
+
+  --accent-fill-primary: #0D7A56;
+  --accent-fill-primary-hover: #095E42;
+  --accent-fill-valid: #0D7A56;
+  --accent-fill-danger: #C92A2A;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: 0 2px 12px rgba(15, 41, 34, 0.045);
+  --shadow-hover: 0 8px 24px rgba(15, 41, 34, 0.085);
+  --shadow-pill: 0 1px 4px rgba(15, 41, 34, 0.08);
+  --shadow-drawer: 0 22px 54px rgba(15, 41, 34, 0.15);
+
+  --selection-bg: #0D7A56;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #0D7A56;
+  --scrollbar-track: #E1EFE8;
+  --scrollbar-thumb: #AFC9BD;
+  --scrollbar-thumb-hover: #8EB2A2;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #AFC9BD;
+}
+
+/* 15. Almanac Grey (Hallmark Almanac: Slate Reference Paper & Crimson Ink) */
+[data-theme='almanac'] {
+  color-scheme: light;
+  --mood-ui-font: 'IBM Plex Mono', var(--font-sans);
+  --radius-panel: 4px;
+  --radius-card: 3px;
+  --radius-control: 2px;
+  --radius-pill: 3px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid var(--border-strong);
+  --topbar-backdrop: blur(12px);
+  --surface-top-rule: 2px solid var(--accent-primary);
+  --header-rule-weight: 1px solid var(--border-strong);
+
+  --bg-ground: #ECEFF3;
+  --bg-surface: #FAFCFE;
+  --bg-subtle: #DFE4EB;
+  --bg-tint: #F4F6F9;
+  --bg-hover: #D1D8E2;
+  --glass-bg: rgba(250, 252, 254, 0.88);
+  --glass-drawer: rgba(250, 252, 254, 0.97);
+
+  --ink-primary: #18202B;
+  --ink-secondary: #374354;
+  --ink-muted: #586578;
+
+  --border-hairline: rgba(24, 32, 43, 0.14);
+  --border-strong: rgba(24, 32, 43, 0.28);
+
+  --spotlight-bg: #18202B;
+  --spotlight-surface: #232E3E;
+  --spotlight-ink: #FAFCFE;
+  --spotlight-muted: #B8C2D1;
+  --spotlight-accent: #FB7185;
+  --spotlight-border: rgba(251, 113, 133, 0.28);
+
+  --rail-bg: rgba(250, 252, 254, 0.97);
+  --rail-surface: #FAFCFE;
+  --rail-hover: #DFE4EB;
+  --rail-border: rgba(24, 32, 43, 0.14);
+  --rail-ink: #18202B;
+  --rail-ink-secondary: #374354;
+  --rail-ink-muted: #586578;
+  --rail-active-bg: #A82431;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #A82431;
+  --accent-primary-hover: #871B26;
+  --accent-primary-soft: #FBECEF;
+  --accent-primary-border: #E8B1B8;
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+  --accent-danger: #A82431;
+  --accent-danger-soft: #FBECEF;
+  --accent-danger-border: #E8B1B8;
+  --accent-warn: #8B4E00;
+  --accent-warn-soft: #FCF3E2;
+  --accent-warn-border: #E9C793;
+
+  --accent-fill-primary: #A82431;
+  --accent-fill-primary-hover: #871B26;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #A82431;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: none;
+  --shadow-drawer: 0 20px 52px rgba(24, 32, 43, 0.16);
+
+  --selection-bg: #A82431;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #A82431;
+  --scrollbar-track: #DFE4EB;
+  --scrollbar-thumb: #B2BCCB;
+  --scrollbar-thumb-hover: #919FB3;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #B2BCCB;
+}
+
+/* 16. Furrow Field (Hallmark Furrow: Practical Unbleached Oat Paper & Tangerine) */
+[data-theme='furrow'] {
+  color-scheme: light;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+  --radius-panel: 8px;
+  --radius-card: 6px;
+  --radius-control: 6px;
+  --radius-pill: 8px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid var(--border-strong);
+  --topbar-backdrop: blur(12px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-strong);
+
+  --bg-ground: #F5EFE4;
+  --bg-surface: #FFFDF8;
+  --bg-subtle: #EAE0CF;
+  --bg-tint: #FAF5EC;
+  --bg-hover: #DDD0BA;
+  --glass-bg: rgba(255, 253, 248, 0.88);
+  --glass-drawer: rgba(255, 253, 248, 0.97);
+
+  --ink-primary: #241E17;
+  --ink-secondary: #483D30;
+  --ink-muted: #6C5D4B;
+
+  --border-hairline: rgba(36, 30, 23, 0.14);
+  --border-strong: rgba(36, 30, 23, 0.27);
+
+  --spotlight-bg: #241E17;
+  --spotlight-surface: #332A20;
+  --spotlight-ink: #FFFDF8;
+  --spotlight-muted: #D2C5B3;
+  --spotlight-accent: #FB923C;
+  --spotlight-border: rgba(251, 146, 60, 0.30);
+
+  --rail-bg: rgba(255, 253, 248, 0.97);
+  --rail-surface: #FFFDF8;
+  --rail-hover: #EAE0CF;
+  --rail-border: rgba(36, 30, 23, 0.14);
+  --rail-ink: #241E17;
+  --rail-ink-secondary: #483D30;
+  --rail-ink-muted: #6C5D4B;
+  --rail-active-bg: #BA4413;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #BA4413;
+  --accent-primary-hover: #96350C;
+  --accent-primary-soft: #FCECE4;
+  --accent-primary-border: #EDB89F;
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+  --accent-danger: #B91C1C;
+  --accent-danger-soft: #FEF2F2;
+  --accent-danger-border: #FECACA;
+  --accent-warn: #8B4E00;
+  --accent-warn-soft: #FCF3E2;
+  --accent-warn-border: #E9C793;
+
+  --accent-fill-primary: #BA4413;
+  --accent-fill-primary-hover: #96350C;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #B91C1C;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: 0 2px 10px rgba(36, 30, 23, 0.05);
+  --shadow-hover: 0 8px 22px rgba(36, 30, 23, 0.09);
+  --shadow-pill: none;
+  --shadow-drawer: 0 20px 52px rgba(36, 30, 23, 0.17);
+
+  --selection-bg: #BA4413;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #BA4413;
+  --scrollbar-track: #EAE0CF;
+  --scrollbar-thumb: #C5B69F;
+  --scrollbar-thumb-hover: #A8977D;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #C5B69F;
+}
+
+/* 17. Refract Plaster (Hallmark Refract: Sun on Plaster & Prism Sky Shadows) */
+[data-theme='refract'] {
+  color-scheme: light;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+  --radius-panel: 22px;
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --page-bg-pattern: radial-gradient(960px 440px at 78% 0%, rgba(14, 165, 233, 0.085), transparent 68%);
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(180%) blur(22px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
+
+  --bg-ground: #F5F9FC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E6EFF6;
+  --bg-tint: #F9FCFE;
+  --bg-hover: #D5E4F0;
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-drawer: rgba(255, 255, 255, 0.96);
+
+  --ink-primary: #0F1F2E;
+  --ink-secondary: #2F485E;
+  --ink-muted: #526B82;
+
+  --border-hairline: rgba(15, 31, 46, 0.09);
+  --border-strong: rgba(3, 105, 161, 0.24);
+
+  --spotlight-bg: #0C2338;
+  --spotlight-surface: #133350;
+  --spotlight-ink: #F5FAFF;
+  --spotlight-muted: #AED0EA;
+  --spotlight-accent: #38BDF8;
+  --spotlight-border: rgba(56, 189, 248, 0.30);
+
+  --rail-bg: rgba(255, 255, 255, 0.96);
+  --rail-surface: #FFFFFF;
+  --rail-hover: #E6EFF6;
+  --rail-border: rgba(15, 31, 46, 0.10);
+  --rail-ink: #0F1F2E;
+  --rail-ink-secondary: #2F485E;
+  --rail-ink-muted: #526B82;
+  --rail-active-bg: #0369A1;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #0369A1;
+  --accent-primary-hover: #075985;
+  --accent-primary-soft: #E5F3FA;
+  --accent-primary-border: #99D2EE;
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+  --accent-danger: #C92A2A;
+  --accent-danger-soft: #FDF0F0;
+  --accent-danger-border: #F2B8B8;
+  --accent-warn: #945600;
+  --accent-warn-soft: #FEF5E7;
+  --accent-warn-border: #F0CFA0;
+
+  --accent-fill-primary: #0369A1;
+  --accent-fill-primary-hover: #075985;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #C92A2A;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid transparent;
+  --shadow-card: 10px 18px 34px -20px rgba(3, 105, 161, 0.24), 0 2px 6px rgba(15, 31, 46, 0.05);
+  --shadow-hover: 14px 24px 44px -20px rgba(3, 105, 161, 0.34);
+  --shadow-pill: 0 2px 8px rgba(3, 105, 161, 0.10);
+  --shadow-drawer: 0 24px 64px rgba(15, 31, 46, 0.16);
+
+  --selection-bg: #0369A1;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #0369A1;
+  --scrollbar-track: #E6EFF6;
+  --scrollbar-thumb: #AFC6D9;
+  --scrollbar-thumb-hover: #8CAEC8;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #AFC6D9;
+}
+
+/* 18. Gallery Monograph (Hallmark Studio & Ink: Stark Monochrome Gallery) */
+[data-theme='monograph'] {
+  color-scheme: light;
+  --mood-ui-font: 'Inter', var(--font-sans);
+  --radius-panel: 0px;
+  --radius-card: 0px;
+  --radius-control: 2px;
+  --radius-pill: 2px;
+  --page-bg-pattern: none;
+  --topbar-border: 1px solid #09090B;
+  --topbar-backdrop: none;
+  --surface-top-rule: 2px solid #09090B;
+  --header-rule-weight: 2px solid #09090B;
+
+  --bg-ground: #F7F7F8;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAEAEF;
+  --bg-tint: #FAFAFB;
+  --bg-hover: #DFDFE6;
+  --glass-bg: #FFFFFF;
+  --glass-drawer: #FFFFFF;
+
+  --ink-primary: #09090B;
+  --ink-secondary: #27272A;
+  --ink-muted: #52525B;
+
+  --border-hairline: rgba(9, 9, 11, 0.16);
+  --border-strong: rgba(9, 9, 11, 0.42);
+
+  --spotlight-bg: #09090B;
+  --spotlight-surface: #18181B;
+  --spotlight-ink: #FFFFFF;
+  --spotlight-muted: #A1A1AA;
+  --spotlight-accent: #F4F4F5;
+  --spotlight-border: rgba(255, 255, 255, 0.22);
+
+  --rail-bg: #FFFFFF;
+  --rail-surface: #FFFFFF;
+  --rail-hover: #EAEAEF;
+  --rail-border: rgba(9, 9, 11, 0.16);
+  --rail-ink: #09090B;
+  --rail-ink-secondary: #27272A;
+  --rail-ink-muted: #52525B;
+  --rail-active-bg: #09090B;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.85);
+
+  --accent-primary: #18181B;
+  --accent-primary-hover: #000000;
+  --accent-primary-soft: #F0F0F3;
+  --accent-primary-border: #A1A1AA;
+  --accent-valid: #166534;
+  --accent-valid-soft: #ECFDF3;
+  --accent-valid-border: #86EFAC;
+  --accent-danger: #B91C1C;
+  --accent-danger-soft: #FEF2F2;
+  --accent-danger-border: #FCA5A5;
+  --accent-warn: #92400E;
+  --accent-warn-soft: #FFFBEB;
+  --accent-warn-border: #FCD34D;
+
+  --accent-fill-primary: #09090B;
+  --accent-fill-primary-hover: #27272A;
+  --accent-fill-valid: #166534;
+  --accent-fill-danger: #B91C1C;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-strong);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: none;
+  --shadow-drawer: 0 20px 48px rgba(9, 9, 11, 0.20);
+
+  --selection-bg: #09090B;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #09090B;
+  --scrollbar-track: #EAEAEF;
+  --scrollbar-thumb: #A1A1AA;
+  --scrollbar-thumb-hover: #71717A;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #A1A1AA;
+}
+
+/* 19. Desert Sandstone (Unslop Warm Light + Ochre Ink) */
+[data-theme='sandstone'] {
+  color-scheme: light;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+  --radius-panel: 6px;
+  --radius-card: 4px;
+  --radius-control: 4px;
+  --radius-pill: 4px;
+  --page-bg-pattern: radial-gradient(880px 380px at 82% 0%, rgba(143, 81, 6, 0.06), transparent 68%);
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: blur(14px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-strong);
+
+  --bg-ground: #F7F1E8;
+  --bg-surface: #FFFBF5;
+  --bg-subtle: #EDE3D4;
+  --bg-tint: #FBF6EE;
+  --bg-hover: #E2D5C2;
+  --glass-bg: rgba(255, 251, 245, 0.88);
+  --glass-drawer: rgba(255, 251, 245, 0.97);
+
+  --ink-primary: #2C2117;
+  --ink-secondary: #524132;
+  --ink-muted: #756150;
+
+  --border-hairline: rgba(44, 33, 23, 0.13);
+  --border-strong: rgba(44, 33, 23, 0.26);
+
+  --spotlight-bg: #2C2117;
+  --spotlight-surface: #3C2E21;
+  --spotlight-ink: #FFFBF5;
+  --spotlight-muted: #D5C5B2;
+  --spotlight-accent: #F59E0B;
+  --spotlight-border: rgba(245, 158, 11, 0.28);
+
+  --rail-bg: rgba(255, 251, 245, 0.97);
+  --rail-surface: #FFFBF5;
+  --rail-hover: #EDE3D4;
+  --rail-border: rgba(44, 33, 23, 0.13);
+  --rail-ink: #2C2117;
+  --rail-ink-secondary: #524132;
+  --rail-ink-muted: #756150;
+  --rail-active-bg: #8F5106;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #8F5106;
+  --accent-primary-hover: #703F04;
+  --accent-primary-soft: #FCF2E2;
+  --accent-primary-border: #E8C38E;
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+  --accent-danger: #B91C1C;
+  --accent-danger-soft: #FEF2F2;
+  --accent-danger-border: #FECACA;
+  --accent-warn: #8F5106;
+  --accent-warn-soft: #FCF2E2;
+  --accent-warn-border: #E8C38E;
+
+  --accent-fill-primary: #8F5106;
+  --accent-fill-primary-hover: #703F04;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #B91C1C;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-pill: none;
+  --shadow-drawer: 0 22px 54px rgba(44, 33, 23, 0.16);
+
+  --selection-bg: #8F5106;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #8F5106;
+  --scrollbar-track: #EDE3D4;
+  --scrollbar-thumb: #C9B9A2;
+  --scrollbar-thumb-hover: #AD9B81;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #C9B9A2;
+}
+
+/* 20. Aegean Cerulean (Morning Frost Porcelain & Deep Aegean Teal) */
+[data-theme='cerulean'] {
+  color-scheme: light;
+  --mood-ui-font: 'Plus Jakarta Sans', var(--font-sans);
+  --radius-panel: 12px;
+  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --page-bg-pattern: radial-gradient(880px 380px at 22% 0%, rgba(11, 110, 120, 0.06), transparent 68%);
+  --topbar-border: 1px solid var(--border-hairline);
+  --topbar-backdrop: saturate(160%) blur(18px);
+  --surface-top-rule: none;
+  --header-rule-weight: 1px solid var(--border-hairline);
+
+  --bg-ground: #EFF6FA;
+  --bg-surface: #FCFEFF;
+  --bg-subtle: #DFECF3;
+  --bg-tint: #F5FAFD;
+  --bg-hover: #CEE1EC;
+  --glass-bg: rgba(252, 254, 255, 0.86);
+  --glass-drawer: rgba(252, 254, 255, 0.96);
+
+  --ink-primary: #0F293A;
+  --ink-secondary: #2B4C61;
+  --ink-muted: #506F84;
+
+  --border-hairline: rgba(15, 41, 58, 0.11);
+  --border-strong: rgba(15, 41, 58, 0.23);
+
+  --spotlight-bg: #0F293A;
+  --spotlight-surface: #173C54;
+  --spotlight-ink: #F5FAFD;
+  --spotlight-muted: #AFC9DA;
+  --spotlight-accent: #2DD4BF;
+  --spotlight-border: rgba(45, 212, 191, 0.28);
+
+  --rail-bg: rgba(252, 254, 255, 0.96);
+  --rail-surface: #FCFEFF;
+  --rail-hover: #DFECF3;
+  --rail-border: rgba(15, 41, 58, 0.11);
+  --rail-ink: #0F293A;
+  --rail-ink-secondary: #2B4C61;
+  --rail-ink-muted: #506F84;
+  --rail-active-bg: #0B6E78;
+  --rail-active-ink: #FFFFFF;
+  --rail-active-muted: rgba(255, 255, 255, 0.88);
+
+  --accent-primary: #0B6E78;
+  --accent-primary-hover: #08545C;
+  --accent-primary-soft: #E3F4F5;
+  --accent-primary-border: #97D2D6;
+  --accent-valid: #1B7A43;
+  --accent-valid-soft: #EAF6EF;
+  --accent-valid-border: #A8DDBF;
+  --accent-danger: #C92A2A;
+  --accent-danger-soft: #FDF0F0;
+  --accent-danger-border: #F2B8B8;
+  --accent-warn: #945600;
+  --accent-warn-soft: #FEF5E7;
+  --accent-warn-border: #F0CFA0;
+
+  --accent-fill-primary: #0B6E78;
+  --accent-fill-primary-hover: #08545C;
+  --accent-fill-valid: #1B7A43;
+  --accent-fill-danger: #C92A2A;
+  --on-accent-ink: #FFFFFF;
+
+  --card-border: 1px solid var(--border-hairline);
+  --shadow-card: 0 2px 12px rgba(15, 41, 58, 0.05);
+  --shadow-hover: 0 8px 24px rgba(15, 41, 58, 0.09);
+  --shadow-pill: 0 1px 4px rgba(15, 41, 58, 0.08);
+  --shadow-drawer: 0 22px 54px rgba(15, 41, 58, 0.15);
+
+  --selection-bg: #0B6E78;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #0B6E78;
+  --scrollbar-track: #DFECF3;
+  --scrollbar-thumb: #AFC4D1;
+  --scrollbar-thumb-hover: #8EABC0;
+  --rail-scrollbar-track: transparent;
+  --rail-scrollbar-thumb: #AFC4D1;
+}
+
 /* ==========================================================================
-   ARCHITECTURAL SURFACE APPLICATION ACROSS ALL 10 WEBSITE DESIGN MOODS
+   ARCHITECTURAL SURFACE APPLICATION ACROSS ALL 20 WEBSITE DESIGN UIs
    Uses (0,2,0) specificity cleanly so one sheet governs every Codex portal.
    ========================================================================== */
 :root body {
@@ -915,7 +1745,11 @@ body {
 [data-theme='matcha'] body,
 [data-theme='chocolate'] body,
 [data-theme='lumen'] body,
-[data-theme='midnight'] body {
+[data-theme='midnight'] body,
+[data-theme='butter'] body,
+[data-theme='refract'] body,
+[data-theme='sandstone'] body,
+[data-theme='cerulean'] body {
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
@@ -970,7 +1804,11 @@ body {
 [data-theme='editorial'] .surface-panel,
 [data-theme='editorial'] .booklist-hero,
 [data-theme='blueprint'] .surface-panel,
-[data-theme='blueprint'] .booklist-hero {
+[data-theme='blueprint'] .booklist-hero,
+[data-theme='almanac'] .surface-panel,
+[data-theme='almanac'] .booklist-hero,
+[data-theme='monograph'] .surface-panel,
+[data-theme='monograph'] .booklist-hero {
   border-top: var(--surface-top-rule);
 }
 
@@ -984,16 +1822,70 @@ body {
 }
 
 [data-theme='editorial'] .codex-eco-card.is-current,
-[data-theme='blueprint'] .codex-eco-card.is-current {
+[data-theme='blueprint'] .codex-eco-card.is-current,
+[data-theme='monograph'] .codex-eco-card.is-current {
   border-left: 3px solid var(--accent-primary);
 }
 
 /* ==========================================================================
-   SETTINGS POPOVER: 10 WEBSITE DESIGN MOODS SHOWCASE & DRAWER PICKER
+   SETTINGS POPOVER: 20 UI x 20 UX PERMUTATION COMPOSER (400 COMBINATIONS)
    ========================================================================== */
 [data-theme] .typo-popover {
-  width: min(468px, calc(100vw - 24px));
+  width: min(504px, calc(100vw - 24px));
   box-shadow: var(--shadow-drawer);
+}
+
+.combo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--accent-primary-border);
+  background-color: var(--accent-primary-soft);
+}
+
+.combo-formula {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.combo-formula-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.04em;
+}
+
+.combo-formula-active {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.combo-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.combo-shuffle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--accent-fill-primary, var(--accent-primary));
+  background-color: var(--accent-fill-primary, var(--accent-primary));
+  color: var(--on-accent-ink, #FFFFFF);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .mood-section-bar {
@@ -1006,8 +1898,9 @@ body {
 
 .mood-controls-row {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .mood-sync-btn {
@@ -1019,7 +1912,7 @@ body {
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-ground);
   color: var(--ink-muted);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
@@ -1031,18 +1924,22 @@ body {
   color: var(--accent-primary);
 }
 
-.mood-grid {
+.mood-grid,
+.ux-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
+  max-height: 224px;
+  overflow-y: auto;
+  padding-right: 3px;
 }
 
 .mood-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
-  padding: 7px 9px;
+  gap: 3px;
+  padding: 6px 8px;
   border-radius: var(--radius-control, 10px);
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-ground);
@@ -1071,7 +1968,7 @@ body {
 }
 
 .mood-card-name {
-  font-size: 0.77rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.2;
@@ -1079,6 +1976,22 @@ body {
 
 .mood-card.is-active .mood-card-name {
   color: var(--accent-primary);
+}
+
+.mood-ux-tag {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: var(--radius-pill, 999px);
+  background-color: var(--bg-subtle);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.mood-card.is-active .mood-ux-tag {
+  background-color: var(--accent-fill-primary, var(--accent-primary));
+  color: var(--on-accent-ink, #FFFFFF);
 }
 
 .mood-swatch-strip {
@@ -1107,11 +2020,14 @@ body {
   color: var(--ink-muted);
 }
 
-/* Compact 10-mood Drawer Switcher */
+/* Compact 20-mood Drawer Switcher */
 [data-theme] .theme-switcher {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 5px;
+  max-height: 156px;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 
 [data-theme] .theme-btn {
@@ -1795,5 +2711,250 @@ body {
   }
   [data-ux='spotlight-stage'] .booklist-stat-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* ------------------------------------------------------------------------
+     11. SPLIT-RIGHT-RAIL: Permanent 224px Right Vertical Nav Rail
+     ------------------------------------------------------------------------ */
+  [data-ux='split-right-rail'] .topbar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--bg-surface);
+  }
+  [data-ux='split-right-rail'] .topbar-tabs {
+    position: fixed;
+    top: 54px;
+    right: 0;
+    bottom: 0;
+    width: 224px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 18px 12px;
+    gap: 6px;
+    border: none;
+    border-left: 1px solid var(--border-hairline);
+    border-radius: 0;
+    background-color: var(--bg-surface);
+    z-index: 26;
+    overflow-y: auto;
+  }
+  [data-ux='split-right-rail'] .topbar-tab {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.8125rem;
+    border-radius: var(--radius-control);
+  }
+  [data-ux='split-right-rail'] .codex-workbench {
+    margin-right: 224px;
+    width: calc(100% - 224px);
+    max-width: none;
+    padding: 20px 28px 64px;
+  }
+  [data-ux='split-right-rail'] .surface-grid-2,
+  [data-ux='split-right-rail'] .booklist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* ------------------------------------------------------------------------
+     12. TAB-MASONRY: Asymmetric Waterfall Magazine Columns
+     ------------------------------------------------------------------------ */
+  [data-ux='tab-masonry'] .suite-header,
+  [data-ux='tab-masonry'] .booklist-hero {
+    text-align: left;
+    align-items: flex-start;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  [data-ux='tab-masonry'] .suite-hero-meta,
+  [data-ux='tab-masonry'] .suite-hero-actions {
+    justify-content: flex-start;
+  }
+  [data-ux='tab-masonry'] .surface-grid-2,
+  [data-ux='tab-masonry'] .booklist-grid {
+    display: block;
+    column-count: 3;
+    column-gap: 16px;
+  }
+  [data-ux='tab-masonry'] .surface-grid-2 > *,
+  [data-ux='tab-masonry'] .booklist-grid > * {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+
+  /* ------------------------------------------------------------------------
+     13. COMPACT-INDEX: Scannable 1-Line Horizontal Directory Rows
+     ------------------------------------------------------------------------ */
+  [data-ux='compact-index'] .ladder-list,
+  [data-ux='compact-index'] .surface-grid-2,
+  [data-ux='compact-index'] .booklist-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  [data-ux='compact-index'] .ladder-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+  }
+  [data-ux='compact-index'] .booklist-card {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+  }
+
+  /* ------------------------------------------------------------------------
+     14. HERO-DRAWER-HUD: Seminar Focus Hood & Left Command Strip
+     ------------------------------------------------------------------------ */
+  [data-ux='hero-drawer-hud'] .topbar-inner {
+    justify-content: flex-start;
+    gap: 16px;
+  }
+  [data-ux='hero-drawer-hud'] .topbar-right {
+    margin-left: auto;
+  }
+  [data-ux='hero-drawer-hud'] .suite-header-summary,
+  [data-ux='hero-drawer-hud'] .booklist-hero-desc {
+    display: none;
+  }
+  [data-ux='hero-drawer-hud'] .codex-workbench {
+    font-size: 1.04rem;
+  }
+  [data-ux='hero-drawer-hud'] .ladder-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* ------------------------------------------------------------------------
+     15. RIBBON-SCROLLER: Side-Scrolling Snap Carousel Shelves
+     ------------------------------------------------------------------------ */
+  [data-ux='ribbon-scroller'] .ladder-list,
+  [data-ux='ribbon-scroller'] .surface-grid-2,
+  [data-ux='ribbon-scroller'] .booklist-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 14px;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+  }
+  [data-ux='ribbon-scroller'] .ladder-row,
+  [data-ux='ribbon-scroller'] .surface-grid-2 > *,
+  [data-ux='ribbon-scroller'] .booklist-card {
+    flex: 0 0 370px;
+    min-width: 350px;
+    scroll-snap-align: start;
+  }
+
+  /* ------------------------------------------------------------------------
+     16. BENTO-MOSAIC: Weighted Asymmetric 2x2 Lead Tile Mosaic
+     ------------------------------------------------------------------------ */
+  [data-ux='bento-mosaic'] .ladder-list,
+  [data-ux='bento-mosaic'] .surface-grid-2,
+  [data-ux='bento-mosaic'] .booklist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 14px;
+  }
+  [data-ux='bento-mosaic'] .ladder-row:first-child,
+  [data-ux='bento-mosaic'] .surface-grid-2 > :first-child,
+  [data-ux='bento-mosaic'] .booklist-card:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+    padding: 22px 24px;
+    border-color: var(--accent-primary-border);
+  }
+
+  /* ------------------------------------------------------------------------
+     17. TOPBAR-SUBNAV: Two-Tier Split Header & Full-Width Section Bar
+     ------------------------------------------------------------------------ */
+  [data-ux='topbar-subnav'] .topbar-inner {
+    flex-wrap: wrap;
+    padding: 8px 0;
+    gap: 8px;
+  }
+  [data-ux='topbar-subnav'] .topbar-tabs {
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+    justify-content: space-between;
+    border-radius: var(--radius-control);
+    padding: 4px 6px;
+  }
+  [data-ux='topbar-subnav'] .topbar-tab {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* ------------------------------------------------------------------------
+     18. WIDE-PANORAMA: Edge-to-Edge Ultra-Wide 4/5-Column Panorama
+     ------------------------------------------------------------------------ */
+  [data-ux='wide-panorama'] .codex-workbench,
+  [data-ux='wide-panorama'] .topbar-inner {
+    max-width: none !important;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  [data-ux='wide-panorama'] .surface-grid-2 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  [data-ux='wide-panorama'] .booklist-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* ------------------------------------------------------------------------
+     19. MINIMAL-READER: Borderless Left-Accent Typographic Sanctuary
+     ------------------------------------------------------------------------ */
+  [data-ux='minimal-reader'] .codex-workbench {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  [data-ux='minimal-reader'] .surface-panel,
+  [data-ux='minimal-reader'] .ladder-row,
+  [data-ux='minimal-reader'] .booklist-card,
+  [data-ux='minimal-reader'] .booklist-hero {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-left: 3px solid var(--accent-primary-border) !important;
+    border-radius: 0 !important;
+    padding-left: 18px;
+  }
+  [data-ux='minimal-reader'] .surface-grid-2,
+  [data-ux='minimal-reader'] .ladder-list,
+  [data-ux='minimal-reader'] .booklist-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* ------------------------------------------------------------------------
+     20. STEP-WIZARD: Sticky Vertical Left Progression Deck
+     ------------------------------------------------------------------------ */
+  [data-ux='step-wizard'] .ladder-list {
+    grid-template-columns: 1fr;
+    max-width: 1040px;
+    margin: 0 auto;
+    gap: 10px;
+  }
+  [data-ux='step-wizard'] .ladder-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px;
+    border-left: 4px solid var(--accent-primary);
+  }
+  [data-ux='step-wizard'] .concepts-atlas-layout {
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 24px;
+  }
+  [data-ux='step-wizard'] .booklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 }

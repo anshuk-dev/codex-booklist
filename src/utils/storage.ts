@@ -1,6 +1,13 @@
-import { isThemeId, normalizeThemeId, type ThemeId } from '../data/designMoods';
+import {
+  getMoodMeta,
+  isThemeId,
+  isUxId,
+  normalizeThemeId,
+  type ThemeId,
+  type UxArchitectureId,
+} from '../data/designMoods';
 
-export type { ThemeId };
+export type { ThemeId, UxArchitectureId };
 
 export type ReadingFontId =
   | 'newsreader'
@@ -58,6 +65,7 @@ export interface TypographySettings {
 }
 
 export const THEME_KEY = 'codex-booklist-theme';
+export const UX_KEY = 'codex-booklist-ux';
 export const TYPOGRAPHY_KEY = 'codex-booklist-typography';
 export const BOOKMARK_KEY = 'codex-booklist-reading-list';
 
@@ -165,6 +173,34 @@ export function loadTheme(): ThemeId {
 export function saveTheme(theme: ThemeId): void {
   try {
     localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function loadUxMode(defaultTheme: ThemeId): UxArchitectureId {
+  try {
+    const param = new URLSearchParams(window.location.search).get('ux');
+    if (param && isUxId(param.toLowerCase())) {
+      return param.toLowerCase() as UxArchitectureId;
+    }
+  } catch {
+    // ignore URL errors
+  }
+  try {
+    const saved = localStorage.getItem(UX_KEY);
+    if (saved && isUxId(saved.toLowerCase())) {
+      return saved.toLowerCase() as UxArchitectureId;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return getMoodMeta(defaultTheme).uxId;
+}
+
+export function saveUxMode(ux: UxArchitectureId): void {
+  try {
+    localStorage.setItem(UX_KEY, ux);
   } catch {
     // ignore storage errors
   }

@@ -1,4 +1,4 @@
-import type { ThemeId, TypographySettings } from '../utils/storage';
+import type { ThemeId, TypographySettings, UxArchitectureId } from '../utils/storage';
 
 export type CodexId = 'sophos' | 'bodhi' | 'noesis' | 'booklist';
 
@@ -128,11 +128,15 @@ export function buildCodexHref(
   entry: CodexPortalEntry,
   theme: ThemeId,
   typography: TypographySettings,
+  ux?: UxArchitectureId,
 ): string {
   const params = new URLSearchParams({
     theme,
     width: typography.layoutWidth,
     measure: typography.measure,
   });
+  if (ux) {
+    params.set('ux', ux);
+  }
   return `${entry.url}?${params.toString()}`;
 }

@@ -6,7 +6,6 @@ import {
   COMPANION_LIBRARIES,
   buildCodexHref,
 } from './data/codexNetwork';
-import { getMoodMeta } from './data/designMoods';
 import type {
   BookCatalogItem,
   BookSourceId,
@@ -24,12 +23,15 @@ import {
   READING_WEIGHT_VALUES,
   type ThemeId,
   type TypographySettings,
+  type UxArchitectureId,
   loadBookmarks,
   loadTheme,
   loadTypography,
+  loadUxMode,
   saveBookmarks,
   saveTheme,
   saveTypography,
+  saveUxMode,
 } from './utils/storage';
 import { TopBar, type BooklistTab } from './components/TopBar';
 import { CategoryRail } from './components/CategoryRail';
@@ -53,6 +55,7 @@ const PAGE_STEP = 60;
 
 export function App() {
   const [theme, setTheme] = useState<ThemeId>(() => loadTheme());
+  const [ux, setUx] = useState<UxArchitectureId>(() => loadUxMode(theme));
   const [typography, setTypography] = useState<TypographySettings>(() => loadTypography());
   const [activeTab, setActiveTab] = useState<BooklistTab>('catalog');
   const [selectedCategory, setSelectedCategory] = useState<PrimaryCategoryId>('all');
@@ -68,11 +71,14 @@ export function App() {
   const bookmarkSet = useMemo(() => new Set(bookmarks), [bookmarks]);
 
   useEffect(() => {
-    const moodMeta = getMoodMeta(theme);
     document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.setAttribute('data-ux', moodMeta.uxId);
     saveTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-ux', ux);
+    saveUxMode(ux);
+  }, [ux]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -198,6 +204,8 @@ export function App() {
         onChangeTypography={setTypography}
         theme={theme}
         onSelectTheme={setTheme}
+        ux={ux}
+        onSelectUx={setUx}
       />
 
       <CategoryRail
@@ -565,7 +573,7 @@ export function App() {
               return (
                 <a
                   key={entry.id}
-                  href={buildCodexHref(entry, theme, typography)}
+                  href={buildCodexHref(entry, theme, typography, ux)}
                   className="codex-eco-card"
                 >
                   <div className="codex-eco-top">

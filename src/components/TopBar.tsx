@@ -15,7 +15,7 @@ import {
   COMPANION_LIBRARIES,
   buildCodexHref,
 } from '../data/codexNetwork';
-import type { ThemeId, TypographySettings } from '../utils/storage';
+import type { ThemeId, TypographySettings, UxArchitectureId } from '../utils/storage';
 import { TypographyPopover } from './TypographyPopover';
 
 export type BooklistTab =
@@ -38,6 +38,8 @@ interface TopBarProps {
   onChangeTypography: (next: TypographySettings) => void;
   theme: ThemeId;
   onSelectTheme: (theme: ThemeId) => void;
+  ux: UxArchitectureId;
+  onSelectUx: (ux: UxArchitectureId) => void;
 }
 
 const TABS: Array<{ id: BooklistTab; label: string; icon: typeof Layers }> = [
@@ -61,6 +63,8 @@ export function TopBar({
   onChangeTypography,
   theme,
   onSelectTheme,
+  ux,
+  onSelectUx,
 }: TopBarProps) {
   const [networkOpen, setNetworkOpen] = useState(false);
   const networkRef = useRef<HTMLDivElement>(null);
@@ -173,7 +177,7 @@ export function TopBar({
                   return (
                     <a
                       key={entry.id}
-                      href={buildCodexHref(entry, theme, typography)}
+                      href={buildCodexHref(entry, theme, typography, ux)}
                       className="codex-network-item"
                     >
                       <div className="codex-network-item-top">
@@ -215,6 +219,8 @@ export function TopBar({
           onChange={onChangeTypography}
           theme={theme}
           onSelectTheme={onSelectTheme}
+          ux={ux}
+          onSelectUx={onSelectUx}
         />
       </div>
     </header>
